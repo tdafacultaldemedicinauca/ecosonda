@@ -1,0 +1,67 @@
+// Paquete de contenido: descarga cifrada, descifrado con el código de clase, caché en IndexedDB.
+const BD = "ecosonda", ALMACEN = "paquetes", CLAVE = "hofer";
+
+function abrirBD() {
+  return new Promise((ok, mal) => {
+    const r = indexedDB.open(BD, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(ALMACEN);
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => mal(r.error);
+  });
+}
+async function bd(modo, fn) {
+  const db = await abrirBD();
+  return new Promise((ok, mal) => {
+    const tx = db.transaction(ALMACEN, modo);
+    const r = fn(tx.objectStore(ALMACEN));
+    tx.oncomplete = () => ok(r && r.result);
+    tx.onerror = () => mal(tx.error);
+  });
+}
+
+async function derivar(codigo, sal) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(codigo.trim().toLowerCase()), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: sal, iterations: 250000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+
+/** Descarga contenido/hofer.ecs y lo descifra. Lanza Error("codigo") si el código no vale. */
+export async function descargar(codigo, url = "contenido/hofer.ecs") {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error("No se pudo descargar el paquete (" + r.status + ")");
+  const b = new Uint8Array(await r.arrayBuffer());
+  if (new TextDecoder().decode(b.slice(0, 4)) !== "ECS1") throw new Error("Paquete no válido");
+  const clave = await derivar(codigo, b.slice(4, 20));
+  let zip;
+  try {
+    zip = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(20, 32) }, clave, b.slice(32));
+  } catch { throw new Error("codigo"); }
+  await bd("readwrite", s => s.put(zip, CLAVE));
+  return abrirZip(zip);
+}
+
+/** Paquete guardado en el navegador, o null. */
+export async function guardado() {
+  const zip = await bd("readonly", s => s.get(CLAVE));
+  return zip ? abrirZip(zip) : null;
+}
+
+export async function borrar() { await bd("readwrite", s => s.delete(CLAVE)); }
+
+async function abrirZip(buf) {
+  const zip = await JSZip.loadAsync(buf);
+  const datos = JSON.parse(await zip.file("lecciones.json").async("string"));
+  const cache = new Map(), urls = new Map();
+  return {
+    ...datos,
+    /** ArrayBuffer de una imagen del paquete */
+    async bytes(nombre) {
+      if (!cache.has(nombre)) cache.set(nombre, await zip.file(nombre).async("arraybuffer"));
+      return cache.get(nombre);
+    },
+    async url(nombre) {
+      if (!urls.has(nombre)) urls.set(nombre, URL.createObjectURL(new Blob([await this.bytes(nombre)], { type: "image/jpeg" })));
+      return urls.get(nombre);
+    },
+  };
+}

@@ -1,0 +1,95 @@
+:root {
+  --fondo: #05080a; --panel: #0d1418; --borde: #1d2a31; --texto: #d7e3e8; --tenue: #7f949d;
+  --acento: #36d6c3; --aviso: #ffb020; --rojo: #e5004f;
+  font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: .55em 1em; cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+button.on { background: var(--acento); color: #022; border-color: var(--acento); }
+button.principal { background: var(--acento); color: #022; font-weight: 600; min-width: 13em; }
+button.secundario { background: none; color: var(--tenue); }
+[hidden] { display: none !important; }
+dialog { background: var(--panel); color: var(--texto); border: 1px solid var(--borde); border-radius: 14px; max-width: 26rem; }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+.nota { color: var(--tenue); font-size: .85em; }
+.msg { color: var(--aviso); min-height: 1.4em; }
+
+/* ---------- portada ---------- */
+.portada { display: grid; place-content: center; gap: 1.5rem; text-align: center; min-height: 100%; padding: 2rem; }
+.portada h1 { font-size: 2.6rem; margin: 0; letter-spacing: .02em; }
+.portada h1 span { color: var(--acento); }
+.roles { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.rol { display: block; width: 15rem; padding: 1.5rem; border: 1px solid var(--borde); border-radius: 16px; background: var(--panel); color: inherit; text-decoration: none; }
+.rol b { display: block; font-size: 1.3rem; margin: .4rem 0; }
+.rol .ico { font-size: 2.4rem; }
+.rol small { color: var(--tenue); }
+
+/* ---------- acceso ---------- */
+.pantalla-acceso { display: grid; place-content: center; text-align: center; min-height: 100%; padding: 2rem; }
+.pantalla-acceso form { display: flex; gap: .5rem; justify-content: center; }
+.pantalla-acceso input { font: inherit; padding: .6em .8em; border-radius: 10px; border: 1px solid var(--borde); background: #000; color: var(--texto); min-width: 14em; }
+
+/* ---------- ecógrafo ---------- */
+.ecografo #equipo { display: grid; height: 100dvh; grid-template: auto 1fr auto / minmax(15rem, 22rem) 1fr; gap: .6rem; padding: .6rem; }
+.barra { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .4rem .8rem; }
+.marca { font-weight: 700; color: var(--acento); letter-spacing: .05em; }
+.barra select { font: inherit; background: #000; color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: .3em .5em; max-width: 40%; }
+.dato { color: var(--tenue); font-variant-numeric: tabular-nums; }
+.enlace { margin-left: auto; display: flex; align-items: center; gap: .5em; }
+.punto { width: .7em; height: .7em; border-radius: 50%; background: var(--rojo); }
+.punto.on { background: #2fdc6a; box-shadow: 0 0 8px #2fdc6a; }
+
+.guia { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; overflow: auto; }
+.guia-foto img, .guia-foto svg { width: 100%; border-radius: 8px; display: block; background: #000; }
+.guia-foto svg { max-height: 38vh; }
+.guia h2 { font-size: 1.1rem; margin: .8rem 0 .4rem; }
+.ficha { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin: 0 0 .6rem; font-size: .9rem; }
+.ficha dt { color: var(--tenue); }
+.ficha dd { margin: 0; }
+.indicacion { line-height: 1.45; }
+
+.monitor { display: flex; flex-direction: column; gap: .5rem; min-height: 0; }
+.pantalla { position: relative; flex: 1; min-height: 0; background: #000; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
+.osd { position: absolute; top: .6rem; font: 12px/1.5 ui-monospace, Menlo, monospace; color: #9fb; opacity: .85; z-index: 2; }
+.osd-iz { left: .8rem; } .osd-de { right: .8rem; }
+.espera { text-align: center; color: var(--tenue); padding: 2rem; }
+.espera-txt { font-size: 1.4rem; max-width: 34rem; line-height: 1.5; }
+.espera small { font-size: .95rem; }
+.imagenes { position: absolute; inset: 2.2rem 2.4rem .8rem .8rem; display: flex; }
+.capa-par { flex: 1; display: flex; gap: .6rem; min-width: 0; height: 100%; }
+.marco { position: relative; flex: 1; min-width: 0; height: 100%; display: grid; place-items: center; grid-template: 100% / 100%; }
+.marco img { max-width: 100%; max-height: 100%; object-fit: contain; grid-area: 1 / 1; }
+.marco img.sobre { transition: opacity .25s; mix-blend-mode: normal; }
+.capa-par.lado .marco img.sobre { opacity: 0 !important; }
+.regla { position: absolute; right: -2rem; top: 0; bottom: 0; width: 1.6rem; border-left: 1px solid #355; }
+.regla span { position: absolute; left: 4px; font: 10px ui-monospace, Menlo, monospace; color: #7a9; transform: translateY(-50%); }
+.leyenda { position: absolute; left: .6rem; bottom: .6rem; z-index: 3; width: min(19rem, 40%); max-height: calc(100% - 3rem); overflow: auto; display: flex; flex-direction: column; gap: .15rem; font-size: .82rem; background: rgba(8,14,17,.88); border: 1px solid var(--borde); border-radius: 10px; padding: .5rem .7rem; }
+.leyenda b { color: var(--aviso); }
+.ves { margin: .6rem 0 0; border-top: 1px solid var(--borde); padding-top: .6rem; line-height: 1.45; font-size: .92rem; color: #bfe9e2; }
+.ves::before { content: "Qué ves · "; color: var(--acento); font-weight: 600; }
+
+.mandos { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.vistas, .nav { display: flex; gap: .4rem; align-items: center; }
+.vistas input[type=range] { width: 9rem; accent-color: var(--acento); }
+#qr svg { width: 260px; height: 260px; background: #fff; border-radius: 10px; }
+#qr { display: grid; place-items: center; }
+.codigo-sala { word-break: break-all; font-size: .85rem; }
+.dlg-pie { display: flex; justify-content: space-between; gap: .5rem; }
+
+@media (orientation: portrait) {
+  .ecografo #equipo { grid-template: auto auto 1fr auto / 1fr; }
+  .guia { max-height: 34vh; display: grid; grid-template-columns: 40% 1fr; gap: .6rem; }
+  .guia-foto { grid-row: span 3; }
+}
+
+/* ---------- sonda (móvil) ---------- */
+.sonda { background: #000; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+.sonda-vista { position: fixed; inset: 0; display: grid; place-items: center; }
+.sonda-marco { display: grid; place-items: center; width: 100vw; height: 100dvh; }
+.sonda-marco img { grid-area: 1 / 1; max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; pointer-events: none; }
+.sonda-marco img.sobre { transition: opacity .25s; }
+.sonda-marco.volteada { transform: scaleY(-1); }
+.sonda-aviso { position: fixed; left: 0; right: 0; bottom: 18%; text-align: center; color: #6a7a80; font-size: 1rem; pointer-events: none; }
+.sonda-ajuste { position: fixed; top: env(safe-area-inset-top, 8px); right: 8px; background: none; border: none; color: #333; font-size: 1.3rem; }

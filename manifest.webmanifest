@@ -1,0 +1,9 @@
+{
+  "name": "EcoSonda",
+  "short_name": "EcoSonda",
+  "start_url": "./ecografo.html",
+  "display": "standalone",
+  "background_color": "#05080a",
+  "theme_color": "#05080a",
+  "lang": "es"
+}

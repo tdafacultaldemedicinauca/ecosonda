@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#05080a">
+<link rel="manifest" href="manifest.webmanifest">
+<title>EcoSonda · Ecógrafo</title>
+<link rel="stylesheet" href="css/app.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body class="ecografo">
+
+<section id="acceso" class="pantalla-acceso" hidden>
+  <h1>EcoSonda</h1>
+  <p>Escribe el código de clase para descargar las lecciones.</p>
+  <form id="form-codigo">
+    <input id="codigo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="código de clase" required>
+    <button>Entrar</button>
+  </form>
+  <p id="acceso-msg" class="msg"></p>
+</section>
+
+<main id="equipo" hidden>
+  <header class="barra">
+    <div class="marca">EcoSonda</div>
+    <select id="leccion" aria-label="Lección"></select>
+    <div id="paso-num" class="dato"></div>
+    <div class="dato" id="reloj"></div>
+    <button id="btn-emparejar" class="enlace" title="Emparejar el móvil"><span id="punto" class="punto"></span><span id="enlace-txt">Sonda sin conectar</span></button>
+  </header>
+
+  <aside class="guia">
+    <div id="guia-foto" class="guia-foto"></div>
+    <h2 id="paso-titulo"></h2>
+    <dl class="ficha">
+      <dt>Plano</dt><dd id="paso-plano"></dd>
+      <dt>Marcador</dt><dd id="paso-marcador"></dd>
+    </dl>
+    <p id="paso-indicacion" class="indicacion"></p>
+    <p id="paso-ves" class="ves" hidden></p>
+  </aside>
+
+  <section class="monitor">
+    <div class="pantalla" id="pantalla">
+      <div class="osd osd-iz">
+        <div id="osd-fig"></div><div>C 3.5 MHz</div><div>G 62 · DR 60</div>
+      </div>
+      <div class="osd osd-de" id="osd-plano"></div>
+      <div id="espera" class="espera">
+        <div class="espera-txt">Coloca la sonda<br><small>y pulsa «Sonda colocada»</small></div>
+      </div>
+      <div id="imagenes" class="imagenes" hidden>
+        <div class="capa-par" id="par">
+          <div class="marco"><img id="img-eco" alt="Ecografía"><img id="img-dibujo" class="sobre" alt="Dibujo"></div>
+          <div class="marco" id="marco-2" hidden><img id="img-dibujo-2" alt="Dibujo"></div>
+        </div>
+        <div class="regla" id="regla"></div>
+      </div>
+      <div class="leyenda" id="leyenda" hidden></div>
+    </div>
+  </section>
+
+  <footer class="mandos">
+    <div class="vistas" role="group" aria-label="Vista">
+      <button data-vista="eco" class="on">Eco</button>
+      <button data-vista="dibujo">Dibujo</button>
+      <button data-vista="lado">Lado a lado</button>
+      <button data-vista="superponer">Superponer</button>
+      <input type="range" id="alfa" min="0" max="100" value="50" aria-label="Mezcla" hidden>
+      <button id="btn-leyenda">Leyenda</button>
+    </div>
+    <div class="nav">
+      <button id="ant" aria-label="Paso anterior">◀</button>
+      <button id="colocada" class="principal">Sonda colocada</button>
+      <button id="sig" aria-label="Paso siguiente">▶</button>
+    </div>
+  </footer>
+</main>
+
+<dialog id="dlg-emparejar">
+  <h2>Emparejar el móvil (sonda)</h2>
+  <p>Escanea con la cámara del móvil:</p>
+  <div id="qr"></div>
+  <p class="codigo-sala">o abre <b id="url-sonda"></b></p>
+  <p class="nota">El móvil y la tablet necesitan internet. Puedes conectar varios móviles a la vez.</p>
+  <form method="dialog" class="dlg-pie">
+    <button id="btn-olvidar" type="button" class="secundario">Borrar lecciones de esta tablet</button>
+    <button>Cerrar</button>
+  </form>
+</dialog>
+
+<script type="module" src="js/ecografo.js"></script>
+</body>
+</html>

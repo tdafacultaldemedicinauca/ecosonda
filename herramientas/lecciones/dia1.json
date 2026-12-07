@@ -1,0 +1,140 @@
+{
+  "id": "dia1",
+  "titulo": "Día 1 · Retroperitoneo craneal",
+  "fuente": "Hofer, Curso Básico de Ecografía, 4.ª ed., págs. 19-24",
+  "intro": "Objetivo: seguir con seguridad el trayecto de la aorta y la vena cava y no confundir un vaso cortado de través (imagen oval, pobre en ecos) con un ganglio linfático. Explora siempre en dos planos y en abanico, inclinando el transductor a uno y otro lado.",
+  "pasos": [
+    {
+      "fig": "19-1",
+      "titulo": "Colocación inicial: abanico en el epigastrio",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 100, "y": 95, "angulo": 0},
+      "indicacion": "Coloca el transductor en vertical sobre la línea blanca del epigastrio, con el marcador hacia la cabeza. Sin moverlo de sitio, inclínalo a uno y otro lado (abanico) para recorrer el abdomen superior.",
+      "ves": "Es el punto de partida de los dos cortes siguientes.",
+      "codigos": [],
+      "imgs": {"foto": "19-1_foto.jpg"}
+    },
+    {
+      "fig": "19-2",
+      "titulo": "Corte sagital: aorta y sus ramas",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 100, "y": 100, "angulo": 0},
+      "indicacion": "Desde el epigastrio, inclina el transductor hacia el lado derecho del paciente.",
+      "ves": "Hígado en la región dorsal (9) y, prevertebral izquierda, la aorta (15) con el tronco celíaco (32) y la arteria mesentérica superior (17). En el margen izquierdo, el diafragma (13); por delante de la aorta, la prolongación muscular del diafragma (13a), que no debe confundirse con el esófago (34) ni con un ganglio. Entre la AMS y la aorta cruza la vena renal izquierda (25b). Más ventral: páncreas (33) y confluente portal (12). El gas del estómago (26) puede dar sombras.",
+      "codigos": [9, 15, 32, 17, 13, 34, 25, 33, 12, 26, 10, 11, 23, 3, 5, 45, 46],
+      "imgs": {"foto": "19-2a_foto.jpg", "eco": "19-2b_eco.jpg", "dibujo": "19-2c_dibujo.jpg"}
+    },
+    {
+      "fig": "19-3",
+      "titulo": "Corte sagital: vena cava inferior",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 92, "y": 100, "angulo": 0},
+      "indicacion": "Ahora inclina el transductor hacia el lado izquierdo del paciente para ver la región paravertebral derecha.",
+      "ves": "Vena cava inferior (16) y su desembocadura en la aurícula derecha. En el hígado (9): venas hepáticas (10), ramas de la porta (11) y arteria hepática (18). El lóbulo caudado (9a) queda separado por un tabique hiperecoico: mide menos de 5 cm craneocaudal y menos de 2,5 cm ventrodorsal.",
+      "codigos": [16, 9, 10, 11, 18, 3, 26, 33, 24, 35, 47, 13],
+      "imgs": {"foto": "19-3a_foto.jpg", "eco": "19-3b_eco.jpg", "dibujo": "19-3c_dibujo.jpg"}
+    },
+    {
+      "fig": "20-2",
+      "titulo": "Vasos ilíacos: corte longitudinal",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 82, "y": 215, "angulo": -15},
+      "indicacion": "Desliza el transductor hacia caudal, paralelo a la aorta, hasta pasar la bifurcación y seguir los vasos ilíacos a lo largo.",
+      "ves": "Confluencia de las venas ilíacas externa (22a) e interna (22b), sitio frecuente de ganglios aumentados. La arteria ilíaca (21) es ventral a la vena, y por eso sale más arriba en la imagen. Si dudas, comprime: la vena se aplasta antes que la arteria.",
+      "codigos": [21, 22, 1, 3, 4, 45],
+      "imgs": {"foto": "20-2a_foto.jpg", "eco": "20-2b_eco.jpg", "dibujo": "20-2c_dibujo.jpg"}
+    },
+    {
+      "fig": "20-3",
+      "titulo": "Vasos ilíacos: corte transversal",
+      "plano": "transversal",
+      "marcador": "derecha del paciente",
+      "sonda": {"x": 82, "y": 215, "angulo": -90},
+      "indicacion": "En el mismo sitio, gira el transductor 90° para cortar los vasos ilíacos de través.",
+      "ves": "Arteria (21) y vena ilíaca (22) en sección. Las asas de intestino delgado (46) también son hipoecoicas: se distinguen por el peristaltismo, que puedes estimular presionando de forma alterna con el transductor.",
+      "codigos": [21, 22, 46, 4, 45],
+      "imgs": {"foto": "20-3a_foto.jpg", "eco": "20-3b_eco.jpg", "dibujo": "20-3c_dibujo.jpg"}
+    },
+    {
+      "fig": "21-2",
+      "titulo": "Caso: aneurisma de aorta, corte longitudinal",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 100, "y": 140, "angulo": 0},
+      "indicacion": "Transductor longitudinal en la línea media, por encima del ombligo, siguiendo la aorta. Busca el diámetro longitudinal máximo de la dilatación.",
+      "ves": "Aorta dilatada (15) con trombo mural (52) y fibrosis con calcificaciones (53). Valores: aorta suprarrenal < 25 mm; ectasia 25-30 mm; aneurisma > 30 mm. Riesgo de rotura: crecimiento progresivo, diámetro > 60 mm, forma de saco, disección, luz excéntrica.",
+      "codigos": [15, 52, 53, 46, 45],
+      "imgs": {"foto": "21-2a_foto.jpg", "eco": "21-2b_eco.jpg", "dibujo": "21-2c_dibujo.jpg"}
+    },
+    {
+      "fig": "21-3",
+      "titulo": "Caso: aneurisma de aorta, corte transversal",
+      "plano": "transversal",
+      "marcador": "derecha del paciente",
+      "sonda": {"x": 100, "y": 155, "angulo": -90},
+      "indicacion": "Gira el transductor 90° justo por encima del ombligo y mide el diámetro transversal máximo.",
+      "ves": "Luz aórtica (15) rodeada de trombo (52). El informe debe recoger: diámetro longitudinal y transversal máximos, disección, trombosis y si afecta a ramas viscerales (tronco celíaco, AMS, renales, ilíacas).",
+      "codigos": [15, 52, 35, 46, 45, 6],
+      "imgs": {"foto": "21-3a_foto.jpg", "eco": "21-3b_eco.jpg", "dibujo": "21-3c_dibujo.jpg"}
+    },
+    {
+      "fig": "22-1",
+      "titulo": "Caso: ganglios linfáticos retroperitoneales",
+      "plano": "según el pictograma de la eco",
+      "marcador": "",
+      "sonda": null,
+      "indicacion": "No hay foto de colocación: mira el pictograma de la esquina de la eco. Explora los grandes vasos en dos planos y en abanico; los ganglios aparecen y desaparecen bruscamente, los vasos se siguen de forma continua.",
+      "ves": "Múltiples ganglios (55) ovoides, pobres en ecos, alrededor de la aorta (15): linfoma. Un ganglio normal mide 7-10 mm de diámetro longitudinal (hasta 20 mm en la ilíaca externa e inguinal) y su cociente diámetro máximo / transversal es mayor de 2.",
+      "codigos": [55, 15, 35, 46, 45],
+      "imgs": {"eco": "22-1a_foto.jpg", "dibujo": "22-1b_dibujo.jpg"}
+    },
+    {
+      "fig": "22-3",
+      "titulo": "Caso: ganglios junto a los vasos ilíacos",
+      "plano": "oblicuo, sobre los vasos ilíacos derechos",
+      "marcador": "",
+      "sonda": {"x": 80, "y": 205, "angulo": -30},
+      "indicacion": "Transductor oblicuo por debajo del ombligo, a la derecha del paciente, a lo largo de los vasos ilíacos (pictograma de la eco).",
+      "ves": "Ganglios (55) junto a la arteria ilíaca (21). Los ganglios redondeados (cociente cercano a 1) sin signo del hilio sugieren patología.",
+      "codigos": [55, 21, 46, 4, 5, 45],
+      "imgs": {"eco": "22-3a_eco.jpg", "dibujo": "22-3b_dibujo.jpg"}
+    },
+    {
+      "fig": "23-1",
+      "titulo": "Caso: placas de ateroma en la aorta",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 100, "y": 145, "angulo": 0},
+      "indicacion": "Transductor longitudinal en la línea media, por encima del ombligo (pictograma de la eco).",
+      "ves": "Placas ecogénicas (49) en la pared de la aorta (15), con sombra acústica (45) si están calcificadas.",
+      "codigos": [15, 49, 45, 46],
+      "imgs": {"eco": "23-1a_eco.jpg", "dibujo": "23-1b_dibujo.jpg"}
+    },
+    {
+      "fig": "23-2",
+      "titulo": "Caso: insuficiencia cardiaca derecha",
+      "plano": "sagital",
+      "marcador": "craneal",
+      "sonda": {"x": 98, "y": 85, "angulo": 0},
+      "indicacion": "Transductor longitudinal alto, bajo el xifoides, sobre la vena cava inferior (pictograma de la eco).",
+      "ves": "VCI dilatada (16) y venas hepáticas (10) ensanchadas. Criterios: VCI > 20 mm (> 25 mm en jóvenes deportistas), venas hepáticas > 6 mm en la periferia, la VCI no colapsa con la inspiración forzada y a veces hay derrame pleural. No sumes las venas hepáticas al medir la VCI.",
+      "codigos": [16, 10, 9, 13, 47, 70],
+      "imgs": {"eco": "23-2a_eco.jpg", "dibujo": "23-2b_dibujo.jpg"}
+    },
+    {
+      "fig": "23-3",
+      "titulo": "Caso: hematoma junto a los vasos ilíacos",
+      "plano": "oblicuo, sobre los vasos ilíacos izquierdos",
+      "marcador": "",
+      "sonda": {"x": 120, "y": 205, "angulo": 30},
+      "indicacion": "Transductor oblicuo por debajo del ombligo, a la izquierda del paciente, sobre los vasos ilíacos (pictograma de la eco).",
+      "ves": "Hematoma (50) entre arteria (21) y vena ilíaca (22), por ejemplo tras una punción inguinal. Si sigue comunicando con la arteria con flujo, es un falso aneurisma. Diagnóstico diferencial: absceso del psoas (44), linfocele, quiste sinovial, quiste de ovario, metástasis con necrosis central (57).",
+      "codigos": [50, 21, 22, 44, 49, 57, 35, 45],
+      "imgs": {"eco": "23-3a_eco.jpg", "dibujo": "23-3b_dibujo.jpg"}
+    }
+  ]
+}

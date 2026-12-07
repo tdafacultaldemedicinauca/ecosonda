@@ -1,22 +1,36 @@
-// Torso esquemático (visto de frente: la derecha del paciente queda a la izquierda) con la sonda.
-// Coordenadas del viewBox 0 0 200 300: xifoides (100,70), ombligo (100,170), pubis (100,262).
-export function torsoSVG(sonda) {
-  const s = sonda
-    ? `<g transform="translate(${sonda.x} ${sonda.y}) rotate(${sonda.angulo})">
-         <rect x="-7" y="-26" width="14" height="52" rx="4" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
-         <circle cx="0" cy="-20" r="3.2" fill="#e5004f"/>
-       </g>`
-    : `<text x="100" y="292" text-anchor="middle" font-size="11" fill="#9aa">posición: ver pictograma de la eco</text>`;
-  return `<svg viewBox="0 0 200 300" class="torso" aria-label="Posición de la sonda">
-    <path d="M40 20 C60 40 80 30 100 55 C120 30 140 40 160 20" fill="none" stroke="#7fd" stroke-width="3"/>
-    <path d="M38 40 C30 110 48 160 44 200 C40 240 50 270 56 290" fill="none" stroke="#7fd" stroke-width="3"/>
-    <path d="M162 40 C170 110 152 160 156 200 C160 240 150 270 144 290" fill="none" stroke="#7fd" stroke-width="3"/>
-    <path d="M70 100 C85 120 115 120 130 100" fill="none" stroke="#7fd" stroke-width="1.5" opacity=".5"/>
-    <path d="M100 55 L100 75" stroke="#7fd" stroke-width="2" opacity=".6"/>
-    <path d="M94 164 L106 176 M106 164 L94 176" stroke="#7fd" stroke-width="3"/>
-    <path d="M70 232 L100 262 L130 232 M100 262 L100 290" fill="none" stroke="#7fd" stroke-width="3"/>
-    <text x="16" y="150" font-size="10" fill="#9aa" transform="rotate(-90 16 150)">DERECHA</text>
-    <text x="188" y="150" font-size="10" fill="#9aa" transform="rotate(90 188 150)">IZQUIERDA</text>
+// Torso esquemático al estilo de los pictogramas del Hofer, visto de frente
+// (la derecha del paciente queda a la IZQUIERDA del dibujo).
+// Referencias del viewBox 0 0 200 320:
+//   pico del reborde costal (xifoides) (100,70) · ombligo «×» (100,170) · unión de la «Y» inguinal (100,246)
+//   flancos a x = 20 y x = 180.
+// sonda = { p1:[x,y], p2:[x,y], marca:"p1"|"p2"|null }  (extremos medidos sobre el pictograma del libro)
+export function torsoSVG(sonda, picto) {
+  let s = "";
+  if (sonda && sonda.p1) {
+    const [x1, y1] = sonda.p1, [x2, y2] = sonda.p2;
+    const ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+    const largo = Math.hypot(x2 - x1, y2 - y1);
+    const marca = sonda.marca === "p1" ? 0 : sonda.marca === "p2" ? largo : null;
+    s = `<g transform="translate(${x1} ${y1}) rotate(${ang})">
+        <rect x="-3" y="-6" width="${largo + 6}" height="12" rx="3" fill="#ffb020" stroke="#fff" stroke-width="1.5"/>
+        ${marca !== null ? `<rect x="${marca - 6}" y="-11" width="12" height="22" rx="2" fill="#e5004f" stroke="#fff" stroke-width="1"/>` : ""}
+      </g>`;
+  } else {
+    s = `<text x="100" y="312" text-anchor="middle" font-size="11" fill="#9aa">posición: ver pictograma de la eco</text>`;
+  }
+  const libro = picto
+    ? `<figure class="picto-libro"><img src="${picto}" alt="Pictograma original del libro"><figcaption>pictograma del libro</figcaption></figure>`
+    : "";
+  return `<div class="torso-caja"><svg viewBox="0 0 200 320" class="torso" aria-label="Posición de la sonda">
+    <g fill="none" stroke="#7fd" stroke-width="3.2" stroke-linecap="round">
+      <path d="M20 32 C14 70 24 110 30 150 C34 185 26 230 18 300"/>
+      <path d="M180 32 C186 70 176 110 170 150 C166 185 174 230 182 300"/>
+      <path d="M34 108 C55 98 80 74 96 68 L100 74 L104 68 C120 74 145 98 166 108"/>
+      <path d="M92 162 L108 178 M108 162 L92 178"/>
+      <path d="M64 222 C80 226 94 236 100 246 C106 236 120 226 136 222 M100 246 L100 298"/>
+    </g>
+    <text x="8" y="200" font-size="10" fill="#9aa" transform="rotate(-90 8 200)">DCHA. PACIENTE</text>
+    <text x="194" y="120" font-size="10" fill="#9aa" transform="rotate(90 194 120)">IZDA. PACIENTE</text>
     ${s}
-  </svg>`;
+  </svg>${libro}</div>`;
 }

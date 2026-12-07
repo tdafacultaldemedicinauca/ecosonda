@@ -54,6 +54,7 @@ def main():
         lec = json.loads(Path(ruta).read_text())
         for paso in lec["pasos"]:
             nuevas = {}
+            recortes = {}
             for rol, archivo in paso["imgs"].items():
                 f = figs[archivo]
                 pg = f["pagina"]
@@ -63,6 +64,7 @@ def main():
                 k = DPI / DPI_ORIG
                 caja = tuple(int(v * k) for v in f["caja"])
                 im = paginas[pg].crop(caja)
+                recortes[rol] = im
                 nombre = f"img/{paso['fig']}_{rol}.jpg"
                 b = io.BytesIO(); im.save(b, "JPEG", quality=85); z.writestr(nombre, b.getvalue())
                 nuevas[rol] = nombre
@@ -71,6 +73,12 @@ def main():
                     leidos = codigos_dibujo(tmp)
                     if leidos:
                         paso["codigos"] = sorted(set(leidos) | set(paso.get("codigos", [])))
+            if paso.get("picto_caja") and "eco" in recortes:
+                pic = recortes["eco"].crop(tuple(paso.pop("picto_caja")))
+                pic = pic.resize((pic.width * 3, pic.height * 3), Image.LANCZOS)
+                nombre = f"img/{paso['fig']}_picto.jpg"
+                b = io.BytesIO(); pic.save(b, "JPEG", quality=88); z.writestr(nombre, b.getvalue())
+                nuevas["picto"] = nombre
             paso["imgs"] = nuevas
         lecciones.append(lec)
     contenido = {"titulo": "Hofer · Curso Básico de Ecografía", "version": 1,

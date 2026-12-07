@@ -69,7 +69,7 @@ async function pintar() {
   $("osd-plano").textContent = (p.plano || "").toUpperCase();
   $("guia-foto").innerHTML = p.imgs.foto
     ? `<img src="${await paq.url(p.imgs.foto)}" alt="Colocación de la sonda">`
-    : torsoSVG(p.sonda);
+    : torsoSVG(p.sonda, p.imgs.picto ? await paq.url(p.imgs.picto) : null);
   $("ant").disabled = estado.paso === 0 && estado.lec === 0;
   $("sig").disabled = estado.lec === paq.lecciones.length - 1 && estado.paso === lec.pasos.length - 1;
 

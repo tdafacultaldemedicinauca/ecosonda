@@ -42,8 +42,8 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .punto.on { background: #2fdc6a; box-shadow: 0 0 8px #2fdc6a; }
 
 .guia { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; overflow: auto; }
-.guia-foto img, .guia-foto svg { width: 100%; border-radius: 8px; display: block; background: #000; }
-.guia-foto svg { max-height: 38vh; }
+.guia-foto > img { width: 100%; border-radius: 8px; display: block; background: #000; }
+
 .guia h2 { font-size: 1.1rem; margin: .8rem 0 .4rem; }
 .ficha { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin: 0 0 .6rem; font-size: .9rem; }
 .ficha dt { color: var(--tenue); }
@@ -100,3 +100,8 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
   background: var(--acento); color: #022; box-shadow: 0 0 0 0 rgba(54,214,195,.6); animation: latido 1.8s infinite; }
 .boton-grande:active { transform: scale(.97); }
 @keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(54,214,195,.55); } 70% { box-shadow: 0 0 0 26px rgba(54,214,195,0); } 100% { box-shadow: 0 0 0 0 rgba(54,214,195,0); } }
+.torso-caja { display: grid; grid-template-columns: 1fr 42%; gap: .5rem; align-items: center; background: #000; border-radius: 8px; padding: .4rem; }
+.torso-caja svg.torso { width: 100%; max-height: 38vh; }
+.picto-libro { margin: 0; text-align: center; }
+.picto-libro img { width: 100%; border-radius: 6px; display: block; }
+.picto-libro figcaption { font-size: .72rem; color: var(--tenue); margin-top: .25rem; }

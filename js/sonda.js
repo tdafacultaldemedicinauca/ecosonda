@@ -1,10 +1,11 @@
 import { unirse, pantallaEncendida } from "./enlace.js";
+import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js";
 
 const $ = id => document.getElementById(id);
 const sala = new URLSearchParams(location.search).get("sala");
-const imgs = new Map();          // nombre → objectURL
+const recibidas = new Map();     // imágenes llegadas por la conexión (plan B): nombre → objectURL
 const pedidas = new Set();
-let ultimo = null;
+let ultimo = null, paq = null, enlace = null, descargando = false, conectado = false;
 
 function aplicarOrientacion() {
   const invertir = localStorage.getItem("ecosonda.invertir") === "1";
@@ -15,18 +16,47 @@ aplicarOrientacion();
 $("invertir").onchange = e => { localStorage.setItem("ecosonda.invertir", e.target.checked ? "1" : "0"); aplicarOrientacion(); };
 $("ajuste").onclick = () => $("dlg-ajuste").showModal();
 
-function aviso(txt) { $("aviso").textContent = txt || ""; $("aviso").hidden = !txt; }
+function aviso(txt, pequeno = "") {
+  $("aviso").innerHTML = txt ? `${txt}${pequeno ? `<small>${pequeno}</small>` : ""}` : "";
+  $("aviso").hidden = !txt;
+}
+
+async function obtenerPaquete(codigo) {
+  if (paq || descargando) return;
+  descargando = true;
+  try {
+    paq = codigo && codigo !== codigoGuardado() ? await descargar(codigo) : await paqueteAlDia();
+    if (!paq && codigo) paq = await descargar(codigo);
+  } catch (e) { console.warn("Sin paquete propio; se piden las imágenes al ecógrafo", e); }
+  descargando = false;
+  pintar();
+}
+
+async function urlImagen(nombre) {
+  if (!nombre) return null;
+  if (paq) return paq.url(nombre);
+  if (recibidas.has(nombre)) return recibidas.get(nombre);
+  if (!pedidas.has(nombre)) {
+    pedidas.add(nombre);
+    enlace.enviar({ t: "pide", nombre });
+    setTimeout(() => pedidas.delete(nombre), 6000);
+  }
+  return null;
+}
 
 if (!sala) {
-  aviso("Abre esta página escaneando el QR del ecógrafo.");
+  aviso("Abre esta página escaneando el QR del ecógrafo");
 } else {
-  const enlace = unirse(sala);
-  enlace.alCambiar(ok => { if (!ok) aviso("Conectando con el ecógrafo…"); else if (!ultimo) aviso("Conectado"); });
+  aviso("Conectando con el ecógrafo…");
+  obtenerPaquete();
+  enlace = unirse(sala);
+  enlace.alCambiar(ok => { conectado = ok; pintar(); });
   enlace.alRecibir(msg => {
-    if (msg.t === "estado") { ultimo = msg; pintar(enlace); }
+    if (msg.t === "estado") { ultimo = msg; pintar(); }
+    else if (msg.t === "codigo") obtenerPaquete(msg.codigo);
     else if (msg.t === "img") {
-      imgs.set(msg.nombre, URL.createObjectURL(new Blob([msg.buf], { type: "image/jpeg" })));
-      if (ultimo) pintar(enlace);
+      recibidas.set(msg.nombre, URL.createObjectURL(new Blob([msg.buf], { type: "image/jpeg" })));
+      pintar();
     }
   });
 
@@ -39,22 +69,25 @@ if (!sala) {
   document.addEventListener("pointerdown", pantallaEncendida, { once: true });
 }
 
-function pintar(enlace) {
+let turno = 0;
+async function pintar() {
+  const mio = ++turno;
+  if (!sala) return;
+  if (!conectado) { $("marco").hidden = true; aviso("Conectando con el ecógrafo…", "Comprueba que la tablet tiene abierto el ecógrafo"); return; }
   const m = ultimo;
+  if (!m) { $("marco").hidden = true; aviso("Conectado", "Esperando al ecógrafo…"); return; }
   if (!m.colocada) {
     $("marco").hidden = true;
-    aviso("");
+    aviso(`Paso ${m.paso}/${m.total} · ${m.titulo}`, "Coloca la sonda y mantén pulsada la pantalla");
     return;
   }
-  const faltan = [m.eco, m.dibujo].filter(n => n && !imgs.has(n));
-  faltan.filter(n => !pedidas.has(n)).forEach(nombre => { pedidas.add(nombre); enlace.enviar({ t: "pide", nombre }); setTimeout(() => pedidas.delete(nombre), 5000); });
-  if (faltan.length) { aviso("Recibiendo imagen…"); return; }
-  aviso("");
-  const eco = imgs.get(m.eco) || imgs.get(m.dibujo);
-  const dib = imgs.get(m.dibujo) || eco;
+  const [eco, dib] = await Promise.all([urlImagen(m.eco), urlImagen(m.dibujo)]);
+  if (mio !== turno) return;               // llegó un estado más nuevo mientras tanto
+  if ((m.eco && !eco) || (m.dibujo && !dib)) { $("marco").hidden = true; aviso("Recibiendo imagen…"); return; }
   const v = !m.eco ? "dibujo" : !m.dibujo ? "eco" : m.vista;
-  $("s-eco").src = eco;
-  $("s-dibujo").src = dib;
+  $("s-eco").src = eco || dib;
+  $("s-dibujo").src = dib || eco;
   $("s-dibujo").style.opacity = v === "dibujo" ? 1 : v === "superponer" ? m.alfa : 0;
   $("marco").hidden = false;
+  aviso("");
 }

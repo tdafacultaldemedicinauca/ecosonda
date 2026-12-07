@@ -1,4 +1,4 @@
-import { descargar, guardado, borrar } from "./paquete.js";
+import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js";
 import { crearSala, pantallaEncendida } from "./enlace.js";
 import { torsoSVG } from "./torso.js";
 
@@ -8,7 +8,7 @@ let paq, sala;
 
 // ---------- arranque ----------
 async function inicio() {
-  try { paq = await guardado(); } catch (e) { console.warn(e); }
+  try { paq = await paqueteAlDia(); } catch (e) { console.warn(e); }
   if (paq) return arrancar();
   $("acceso").hidden = false;
   $("codigo").focus();
@@ -41,7 +41,10 @@ function arrancar() {
     if ($("dlg-emparejar").open) pintarQR();
   });
   sala.alRecibir(async (msg, c) => {
-    if (msg.t === "hola") enviarEstado(c);
+    if (msg.t === "hola") {
+      if (codigoGuardado()) sala.enviar({ t: "codigo", codigo: codigoGuardado() }, c);
+      enviarEstado(c);
+    }
     else if (msg.t === "colocada") colocar(true);
     else if (msg.t === "pide") sala.enviar({ t: "img", nombre: msg.nombre, buf: await paq.bytes(msg.nombre) }, c);
   });
@@ -74,12 +77,13 @@ async function pintar() {
   $("colocada").hidden = !tieneCorte;
   $("colocada").textContent = estado.colocada ? "Ocultar corte" : "Sonda colocada";
   $("espera").hidden = estado.colocada || !tieneCorte;
+  $("colocada-grande").hidden = !tieneCorte;
   $("imagenes").hidden = !(estado.colocada && tieneCorte);
   if (!tieneCorte) {   // paso solo de colocación
     $("espera").hidden = false;
     $("espera").querySelector(".espera-txt").innerHTML = `${p.titulo}<br><small>${p.ves || ""}</small>`;
   } else {
-    $("espera").querySelector(".espera-txt").innerHTML = "Coloca la sonda<br><small>y pulsa «Sonda colocada» (o mantén pulsado el móvil)</small>";
+    $("espera").querySelector(".espera-txt").innerHTML = `Coloca la sonda como indica la guía<br><small>${p.marcador ? "Marcador: " + p.marcador + " · " : ""}también puedes mantener pulsado el móvil</small>`;
   }
 
   if (estado.colocada && tieneCorte) {
@@ -124,6 +128,7 @@ function enviarEstado(solo) {
     vista: estado.vista, alfa: estado.alfa,
     eco: p.imgs.eco || null, dibujo: p.imgs.dibujo || null,
     titulo: p.titulo,
+    paso: estado.paso + 1, total: paq.lecciones[estado.lec].pasos.length,
   }, solo);
 }
 
@@ -141,6 +146,7 @@ function mover(d) {
 $("ant").onclick = () => mover(-1);
 $("sig").onclick = () => mover(1);
 $("colocada").onclick = () => colocar(!estado.colocada);
+$("colocada-grande").onclick = () => colocar(true);
 $("leccion").onchange = e => { Object.assign(estado, { lec: +e.target.value, paso: 0, colocada: false }); pintar(); };
 document.querySelectorAll("[data-vista]").forEach(b => b.onclick = () => { estado.vista = b.dataset.vista; pintar(); });
 $("alfa").oninput = e => { estado.alfa = e.target.value / 100; $("img-dibujo").style.opacity = estado.alfa; enviarEstado(); };

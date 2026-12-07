@@ -25,6 +25,7 @@ const salida = new Uint8Array(4 + 16 + 12 + cifrado.length);
 salida.set(new TextEncoder().encode("ECS1"), 0); salida.set(sal, 4); salida.set(iv, 20); salida.set(cifrado, 32);
 await mkdir(path.join(raiz, "contenido"), { recursive: true });
 await writeFile(path.join(raiz, "contenido", "hofer.ecs"), salida);
+await writeFile(path.join(raiz, "contenido", "version.txt"), new Date().toISOString() + "\n");
 // comprobación: descifrar de nuevo
 const clave2 = await derivar(codigo, sal);
 const vuelta = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, clave2, cifrado));

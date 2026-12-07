@@ -91,5 +91,12 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .sonda-marco img { grid-area: 1 / 1; max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; pointer-events: none; }
 .sonda-marco img.sobre { transition: opacity .25s; }
 .sonda-marco.volteada { transform: scaleY(-1); }
-.sonda-aviso { position: fixed; left: 0; right: 0; bottom: 18%; text-align: center; color: #6a7a80; font-size: 1rem; pointer-events: none; }
-.sonda-ajuste { position: fixed; top: env(safe-area-inset-top, 8px); right: 8px; background: none; border: none; color: #333; font-size: 1.3rem; }
+.sonda-aviso { position: fixed; left: 1.5rem; right: 1.5rem; top: 50%; transform: translateY(-50%); text-align: center; color: #9fb3ba; font-size: 1.15rem; line-height: 1.4; pointer-events: none; }
+.sonda-aviso small { display: block; margin-top: .6rem; color: #5f7378; font-size: .9rem; }
+.sonda-ajuste { position: fixed; top: env(safe-area-inset-top, 8px); right: 8px; background: none; border: none; color: #556; font-size: 1.5rem; padding: .6rem; }
+
+.espera { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+.boton-grande { font-size: 1.9rem; font-weight: 700; padding: 1.1rem 2.6rem; border-radius: 999px; border: none;
+  background: var(--acento); color: #022; box-shadow: 0 0 0 0 rgba(54,214,195,.6); animation: latido 1.8s infinite; }
+.boton-grande:active { transform: scale(.97); }
+@keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(54,214,195,.55); } 70% { box-shadow: 0 0 0 26px rgba(54,214,195,0); } 100% { box-shadow: 0 0 0 0 rgba(54,214,195,0); } }

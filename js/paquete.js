@@ -37,6 +37,9 @@ export async function descargar(codigo, url = "contenido/hofer.ecs") {
     zip = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(20, 32) }, clave, b.slice(32));
   } catch { throw new Error("codigo"); }
   await bd("readwrite", s => s.put(zip, CLAVE));
+  localStorage.setItem("ecosonda.codigo", codigo.trim());
+  const v = await versionRemota();
+  if (v) localStorage.setItem("ecosonda.version", v);
   return abrirZip(zip);
 }
 
@@ -46,7 +49,29 @@ export async function guardado() {
   return zip ? abrirZip(zip) : null;
 }
 
-export async function borrar() { await bd("readwrite", s => s.delete(CLAVE)); }
+async function versionRemota() {
+  try { const r = await fetch("contenido/version.txt", { cache: "no-cache" }); return r.ok ? (await r.text()).trim() : null; }
+  catch { return null; }
+}
+
+/**
+ * Paquete listo para usar: si hay versión nueva en la web y el código está guardado, la descarga sola.
+ * Devuelve null si hay que pedir el código (primera vez, o instalación antigua sin código guardado).
+ */
+export async function paqueteAlDia() {
+  const cod = codigoGuardado();
+  if (!cod) return null;
+  const v = await versionRemota();
+  if (v && v !== localStorage.getItem("ecosonda.version")) {
+    try { return await descargar(cod); } catch (e) { console.warn("No se pudo actualizar el paquete", e); }
+  }
+  return guardado();
+}
+
+/** Código de clase con el que se descargó el paquete en este aparato (o null). */
+export const codigoGuardado = () => localStorage.getItem("ecosonda.codigo");
+
+export async function borrar() { localStorage.removeItem("ecosonda.codigo"); await bd("readwrite", s => s.delete(CLAVE)); }
 
 async function abrirZip(buf) {
   const zip = await JSZip.loadAsync(buf);

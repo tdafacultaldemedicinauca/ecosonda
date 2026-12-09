@@ -14,9 +14,9 @@ export function presentacion({ segundos = 9, breve = false } = {}) {
   el.className = "presentacion" + (breve ? " breve" : "");
   el.innerHTML = `
     <div class="pres-tarjeta">
-      <img class="pres-logo" src="img/facmed.png" alt="Universidad de Cádiz · Facultad de Medicina">
+      <img class="pres-logo" src="img/facmed-blanco.png" alt="Universidad de Cádiz · Facultad de Medicina">
       <div class="pres-asig">Técnicas de Diagnóstico Anatómicas · Grado en Medicina</div>
-      <div class="pres-app"><img src="img/icono-192.png" alt=""><div><h1 class="pres-titulo">Eco <span>uca</span></h1><div class="pres-sub">Simulador de ecografía</div></div></div>
+      <div class="pres-app"><img src="img/icono-app.png" alt=""><div><h1 class="pres-titulo">Eco <span>uca</span></h1><div class="pres-sub">Simulador de ecografía</div></div></div>
       <p class="pres-bienvenida"><b>Bienvenido/a a Técnicas de Diagnóstico Anatómicas (T.D.A.)</b>,
         asignatura del Grado en Medicina de la Universidad de Cádiz.<br>
         En Eco uca el móvil hace de sonda y la tablet de ecógrafo: coloca la sonda como indica la guía,

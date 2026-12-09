@@ -3,36 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#05080a">
+<meta name="theme-color" content="#0b1626">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Eco uca</title>
+<title>Eco uca · Simulador de ecografía</title>
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/inicio.css">
 </head>
-<body>
-  <main class="portada">
-    <img class="portada-logo" src="img/logo-ecouca.jpg" alt="Eco uca · Simulador de ecografía">
-    <section class="acceso-roles">
-      <p class="acceso-roles-txt">Prácticas de ecografía: la tablet hace de ecógrafo y el móvil de sonda. ¿Qué aparato es este?</p>
-      <div class="roles-juntos">
-        <a class="rol-mitad" href="ecografo.html"><span class="ico">🖥️</span><b>Soy el ecógrafo</b><small>Tablet: lecciones y pantalla del equipo</small></a>
-        <a class="rol-mitad" href="sonda.html"><span class="ico">📱</span><b>Soy la sonda</b><small>Móvil: mejor escanea el QR del ecógrafo</small></a>
-      </div>
+<body class="inicio">
+  <svg class="fondo" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="g" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#22c8f0" stop-opacity=".35"/><stop offset="1" stop-color="#22c8f0" stop-opacity="0"/></radialGradient></defs>
+    <path d="M100 10 L20 180 A 95 95 0 0 0 180 180 Z" fill="url(#g)" opacity=".35"/>
+    <g fill="none" stroke="#5fd6f5" stroke-opacity=".18" stroke-width=".4">
+      <path d="M62 91 A 45 45 0 0 0 138 91"/><path d="M53 110 A 66 66 0 0 0 147 110"/><path d="M44 129 A 87 87 0 0 0 156 129"/>
+      <path d="M35 148 A 108 108 0 0 0 165 148"/><path d="M26 167 A 129 129 0 0 0 174 167"/>
+      <path d="M100 10 L20 180"/><path d="M100 10 L180 180"/>
+    </g>
+  </svg>
+  <div class="puntos" aria-hidden="true"></div>
+
+  <main class="lienzo">
+    <section class="marca-app">
+      <img class="icono" src="img/icono-app.png" alt="">
+      <h1>Eco <span>uca</span></h1>
+      <p class="lema">Simulador de ecografía</p>
+      <div class="raya"></div>
+      <p class="descr">Prácticas de ecografía guiadas: la tablet hace de ecógrafo y el móvil, de sonda. Coloca la sonda, ajusta la imagen y reconoce cada corte.</p>
     </section>
-    <footer class="portada-uca">
-      <img src="img/facmed.png" alt="Universidad de Cádiz · Facultad de Medicina">
-      <div class="portada-uca-txt">
-      <div class="portada-asig">Técnicas de Diagnóstico Anatómicas · Grado en Medicina</div>
-      <div class="pres-et">Profesorado</div>
-      <ul id="profesorado"></ul>
-      </div>
+
+    <section class="papeles" aria-label="Elige el papel de este aparato">
+      <p class="papeles-et">¿Qué es este aparato?</p>
+      <a class="papel principal" href="ecografo.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="5" y="11" width="54" height="40" rx="5" fill="none" stroke="#9fe6fa" stroke-width="2.2"/>
+          <path d="M32 17 L19 43 A 16 16 0 0 0 45 43 Z" fill="#22c8f0" fill-opacity=".28" stroke="#22c8f0" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M24 33 A 10 10 0 0 0 40 33 M21.5 38.5 A 14 14 0 0 0 42.5 38.5" fill="none" stroke="#22c8f0" stroke-width="1.2" stroke-opacity=".8"/>
+          <path d="M24 56 H40" stroke="#9fe6fa" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <div><h2>Ecógrafo</h2><span class="donde">En la tablet</span><p>Lecciones, mandos del equipo y la pantalla con la imagen.</p></div>
+        <span class="flecha" aria-hidden="true">→</span>
+      </a>
+      <a class="papel" href="sonda.html">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="19" y="5" width="26" height="54" rx="5" fill="none" stroke="#9fe6fa" stroke-width="2.2"/>
+          <path d="M27 16 h10 l2 13 c1 6 -3 9 -7 9 s-8 -3 -7 -9 z" fill="#e8f4f8" fill-opacity=".85"/>
+          <path d="M32 16 V10" stroke="#e8f4f8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M25 44 A 9 9 0 0 0 39 44 M23 48 A 12 12 0 0 0 41 48" fill="none" stroke="#22c8f0" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <div><h2>Sonda</h2><span class="donde">En el móvil</span><p>Mejor escanea el código QR que muestra el ecógrafo.</p></div>
+        <span class="flecha" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer class="pie">
+      <img class="facultad" src="img/facmed-blanco.png" alt="Universidad de Cádiz · Facultad de Medicina">
+      <div class="pie-asig">Técnicas de Diagnóstico Anatómicas<small>Grado en Medicina · Universidad de Cádiz</small></div>
+      <div class="profes"><span class="et">Profesorado</span><ul id="profes"></ul></div>
     </footer>
   </main>
+
   <script type="module">
     import { presentacion, PROFESORADO } from "./js/presentacion.js";
-    document.getElementById("profesorado").innerHTML = PROFESORADO.map(n => `<li>${n}</li>`).join("");
+    document.getElementById("profes").innerHTML = PROFESORADO.map(n => `<li>${n}</li>`).join("");
     presentacion();
   </script>
 </body>

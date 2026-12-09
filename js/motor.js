@@ -330,9 +330,9 @@ export function crearMotor(cvEco, cvDib) {
     }
     if (col) {
       const t = (vivo ? performance.now() : tCong) / 1000, fase = (t % 0.86) / 0.86;
-      const sist = fase < 0.12 ? fase / 0.12 : Math.exp(-(fase - 0.12) * 7);
+      const sist = fase < 0.2 ? Math.sin(fase / 0.2 * Math.PI / 2) : Math.exp(-(fase - 0.2) * 4);   // subida y caída suaves
       // velocidades reales en cm/s divididas por la escala (límite de Nyquist): por encima de ±1 hay aliasing
-      velA = (15 + 90 * sist) / p.escala;            // aorta e ilíacas: ~105 cm/s en sístole, ~15 en diástole
+      velA = (32 + 38 * sist) / p.escala;            // arterias: ~70 cm/s en sístole, ~32 en diástole (latido discreto)
       velV = (20 + 4 * Math.sin(t * 1.4)) / p.escala; // venas: flujo casi continuo, ~20 cm/s, con la respiración
       umbral = lim((70 - p.cgan) / 70, 0, 1);         // poca ganancia de color: relleno incompleto
       sangrado = Math.max(0, (p.cgan - 72) / 28) * 0.08; // mucha: color que se sale a los tejidos

@@ -206,3 +206,26 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .vistas button { padding: .5em .8em; }
 .vistas input[type=range] { width: 7rem; }
 .nav button.principal { min-width: 10em; }
+
+/* ---------- portada integrada ---------- */
+.portada { gap: 1.1rem; padding: 1.2rem; background: radial-gradient(ellipse at top, #10233a, #05080a 75%); }
+.portada .portada-logo { width: min(11rem, 45vw); border-radius: 18px; }
+.acceso-roles { width: min(36rem, 100%); margin: 0 auto; background: linear-gradient(#152330, #0e1820); border: 1px solid #24384a; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.acceso-roles-txt { margin: 0; padding: .8rem 1rem; color: #9fb6c3; font-size: .92rem; border-bottom: 1px solid #24384a; }
+.roles-juntos { display: grid; grid-template-columns: 1fr 1fr; }
+.rol-mitad { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 1.3rem 1rem; color: inherit; text-decoration: none; transition: background .2s; }
+.rol-mitad + .rol-mitad { border-left: 1px solid #24384a; }
+.rol-mitad:hover, .rol-mitad:active { background: rgba(63,199,230,.1); }
+.rol-mitad .ico { font-size: 2.2rem; }
+.rol-mitad b { font-size: 1.2rem; color: #e8f6fb; }
+.rol-mitad small { color: var(--tenue); font-size: .8rem; }
+.portada-uca { width: min(36rem, 100%); margin: 0 auto; background: #fff; color: #1c2a33; border-radius: 16px; padding: .9rem 1.2rem 1rem; }
+.portada-uca img { width: min(17rem, 80%); height: auto; }
+.portada-asig { color: #08668a; font-weight: 600; font-size: .9rem; margin: .2rem 0 .6rem; }
+.portada-uca ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; font-size: .92rem; }
+@media (max-width: 480px) { .roles-juntos { grid-template-columns: 1fr; } .rol-mitad + .rol-mitad { border-left: 0; border-top: 1px solid #24384a; } }
+@media (min-width: 560px) {
+  .portada-uca { display: grid; grid-template-columns: 44% 1fr; gap: 1rem; align-items: center; text-align: left; }
+  .portada-uca img { width: 100%; }
+  .portada-uca .pres-et { margin-bottom: .15rem; }
+}

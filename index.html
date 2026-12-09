@@ -14,12 +14,26 @@
 <body>
   <main class="portada">
     <img class="portada-logo" src="img/logo-ecouca.jpg" alt="Eco uca · Simulador de ecografía">
-    <p class="nota">Prácticas de ecografía: el móvil hace de sonda y la tablet de ecógrafo.</p>
-    <div class="roles">
-      <a class="rol" href="ecografo.html"><span class="ico">🖥️</span><b>Soy el ecógrafo</b><small>Tablet: lecciones y pantalla del equipo</small></a>
-      <a class="rol" href="sonda.html"><span class="ico">📱</span><b>Soy la sonda</b><small>Móvil: mejor escanea el QR del ecógrafo</small></a>
-    </div>
+    <section class="acceso-roles">
+      <p class="acceso-roles-txt">Prácticas de ecografía: la tablet hace de ecógrafo y el móvil de sonda. ¿Qué aparato es este?</p>
+      <div class="roles-juntos">
+        <a class="rol-mitad" href="ecografo.html"><span class="ico">🖥️</span><b>Soy el ecógrafo</b><small>Tablet: lecciones y pantalla del equipo</small></a>
+        <a class="rol-mitad" href="sonda.html"><span class="ico">📱</span><b>Soy la sonda</b><small>Móvil: mejor escanea el QR del ecógrafo</small></a>
+      </div>
+    </section>
+    <footer class="portada-uca">
+      <img src="img/facmed.png" alt="Universidad de Cádiz · Facultad de Medicina">
+      <div class="portada-uca-txt">
+      <div class="portada-asig">Técnicas de Diagnóstico Anatómicas · Grado en Medicina</div>
+      <div class="pres-et">Profesorado</div>
+      <ul id="profesorado"></ul>
+      </div>
+    </footer>
   </main>
-  <script type="module">import { presentacion } from "./js/presentacion.js"; presentacion();</script>
+  <script type="module">
+    import { presentacion, PROFESORADO } from "./js/presentacion.js";
+    document.getElementById("profesorado").innerHTML = PROFESORADO.map(n => `<li>${n}</li>`).join("");
+    presentacion();
+  </script>
 </body>
 </html>

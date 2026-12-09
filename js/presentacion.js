@@ -1,7 +1,7 @@
 // Presentación al abrir la app: logo de la Facultad, bienvenida a la asignatura y profesorado.
 // Se muestra una vez por sesión; se quita tocando la pantalla o sola al cabo de unos segundos.
 
-const PROFESORADO = [   // elegidos por Santi (09-12-2026)
+export const PROFESORADO = [   // elegidos por Santi (09-12-2026)
   "José Arturo Prada Oliveira",
   "Alfredo Luis Díaz Gómez",
   "José Carlos García Ortiz",

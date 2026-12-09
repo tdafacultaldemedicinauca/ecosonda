@@ -35,6 +35,7 @@ const RUIDO = (() => {
   return r;
 })();
 const MASK = RUIDO.length - 1;
+const UNI = Float32Array.from({ length: RUIDO.length }, Math.random);   // ruido uniforme 0-1 para el color
 
 function lienzo(w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
 
@@ -350,11 +351,15 @@ export function crearMotor(cvEco, cvDib) {
           const j = u >= 0 && vv >= 0 ? vv * vW + u : -1, vi = j >= 0 ? vId[j] : -1;
           // ruido en grumos de ~4 px (el color de un ecógrafo sale a manchas, no a puntos)
           const rr = (RUIDO[(desp * 3 + (y >> 2) * 211 + (x >> 2)) & MASK] + 2) * 0.25;
+          // «cimbreo»: un segundo ruido en grumos de 3 px, distinto en cada cuadro, que hace temblar la velocidad y el borde
+          const r2 = UNI[(desp * 7 + ((y / 3) | 0) * 389 + ((x / 3) | 0) * 13) & MASK];
           let vel2 = 0, pinta = false;
           if (vi >= 0) {
             const cosb = vPerp[vi] ? vPerp[vi] : -(vFx[j] * haz[(y * W + x) * 2] + vFy[j] * haz[(y * W + x) * 2 + 1]);   // + = hacia la sonda
-            if ((cosb > 0.08 || cosb < -0.08) && rr > umbral * 0.85) {
-              vel2 = cosb * (vArt[vi] ? velA : velV) * (0.35 + 0.9 * vCtr[j]) * (0.85 + 0.25 * rr);
+            const ctr = vCtr[j];
+            // junto a la pared el color parpadea (flujo lento, por debajo del filtro de pared en algunos cuadros)
+            if ((cosb > 0.08 || cosb < -0.08) && rr > umbral * 0.85 && r2 > (1 - ctr) * 0.6 + umbral * 0.3 - 0.05) {
+              vel2 = cosb * (vArt[vi] ? velA : velV) * (0.35 + 0.9 * ctr) * (0.4 + 1.2 * r2);
               if (vel2 > 1) vel2 -= 2; else if (vel2 < -1) vel2 += 2;   // aliasing
               pinta = true;
             }

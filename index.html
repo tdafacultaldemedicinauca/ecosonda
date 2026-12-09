@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="css/app.css?v=202612091256">
-<link rel="stylesheet" href="css/inicio.css?v=202612091256">
+<link rel="stylesheet" href="css/app.css?v=202612091303">
+<link rel="stylesheet" href="css/inicio.css?v=202612091303">
 </head>
 <body class="inicio">
   <svg class="fondo" viewBox="0 0 200 200" aria-hidden="true">
@@ -34,7 +34,7 @@
     </section>
 
     <section class="papeles" aria-label="Entrar">
-      <a class="papel principal entrar" href="ecografo.html">
+      <a class="papel principal entrar" href="ecografo.html?v=202612091303">
         <svg viewBox="0 0 64 64" aria-hidden="true">
           <rect x="5" y="11" width="54" height="40" rx="5" fill="none" stroke="#9fe6fa" stroke-width="2.2"/>
           <path d="M32 17 L19 43 A 16 16 0 0 0 45 43 Z" fill="#22c8f0" fill-opacity=".28" stroke="#22c8f0" stroke-width="1.6" stroke-linejoin="round"/>
@@ -55,7 +55,7 @@
   </main>
 
   <script type="module">
-    import { presentacion, PROFESORADO } from "./js/presentacion.js?v=202612091256";
+    import { presentacion, PROFESORADO } from "./js/presentacion.js?v=202612091303";
     document.getElementById("profes").innerHTML = PROFESORADO.map(n => `<li>${n}</li>`).join("");
     presentacion();
   </script>

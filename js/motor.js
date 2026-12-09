@@ -426,6 +426,11 @@ export function crearMotor(cvEco, cvDib) {
     get fps() { return p.cong ? 0 : fps; },
     alSegundo(f) { avisos.add(f); },
     geom, cmEn, yDe,
+    /** Punto del dibujo (fracciones 0-1) → coordenadas del lienzo 700×560. */
+    deDibujo(u, v) {
+      const g = geom(), dim = medidas(), [cx, cy, cw, ch] = fuente ? caja : [0, 0, 1, 1];
+      return [g.x0 + g.s * (cx + u * cw) * dim.w, g.y0 + g.s * (cy + v * ch) * dim.h];
+    },
     /** px de pantalla por cm (para medir) */
     ppc: () => geom().ppc,
     destruir() { cancelAnimationFrame(raf); },

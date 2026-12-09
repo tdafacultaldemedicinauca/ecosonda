@@ -1,14 +1,17 @@
-import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091244";
-import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091244";
-import { torsoSVG } from "./torso.js?v=202612091244";
-import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091244";
-import { presentacion } from "./presentacion.js?v=202612091244";
-import { VASOS } from "./vasos.js?v=202612091244";
-import { ALINEADO } from "./alineado.js?v=202612091244";
+import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091256";
+import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091256";
+import { torsoSVG } from "./torso.js?v=202612091256";
+import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091256";
+import { presentacion } from "./presentacion.js?v=202612091256";
+import { VASOS } from "./vasos.js?v=202612091256";
+import { NUMEROS } from "./numeros.js?v=202612091256";
+import { ALINEADO } from "./alineado.js?v=202612091256";
 
 const $ = id => document.getElementById(id);
 const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.75, leyenda: false };
 let paq, sala, motor, cargadas = "";
+// modo aprendizaje: pide señalar, en orden aleatorio, el número de cada estructura de la leyenda
+const apr = { activo: false, clave: null, pend: [], actual: null, hechos: [], total: 0, primera: true, aLaPrimera: 0, fallos: 0, msg: "", mal: null, ver: false };
 let aj = sanear(JSON.parse(localStorage.getItem("ecosonda.ajustes") || "null"));
 const medir = { activo: false, lista: [] };   // lista de medidas: cada una [[x,y]] o [[x,y],[x,y]]
 presentacion();
@@ -104,7 +107,7 @@ async function pintar() {
     const dib = p.imgs.dibujo ? await paq.url(p.imgs.dibujo) : "";
     const v = !eco ? "dibujo" : !dib ? "eco" : estado.vista;
     const clave = (p.imgs.eco || "") + "|" + (p.imgs.dibujo || "");
-    if (clave !== cargadas) { cargadas = clave; medir.lista = []; motor.ponerImagenes(eco, dib, ALINEADO[p.imgs.eco], VASOS[p.imgs.eco]); }
+    if (clave !== cargadas) { cargadas = clave; medir.lista = []; motor.ponerImagenes(eco, dib, ALINEADO[p.imgs.eco], VASOS[p.imgs.eco]).then(() => pintarSVG()); }
     motor.modoDibujo(v === "superponer" ? "trazos" : "original");
     const lado = v === "lado";
     $("marco-2").hidden = !lado;
@@ -112,7 +115,7 @@ async function pintar() {
     $("cv-dib").style.opacity = lado || v === "dibujo" ? 1 : v === "superponer" ? estado.alfa : 0;
     $("par").classList.toggle("lado", lado);
     $("leyenda").innerHTML = (p.codigos || []).map(n => `<span><b>${n}</b> ${paq.leyenda[n] || "?"}</span>`).join("");
-    $("leyenda").hidden = !estado.leyenda || !(p.codigos || []).length;
+    $("leyenda").hidden = !estado.leyenda || !(p.codigos || []).length || apr.activo;   // en aprendizaje, la leyenda daría las respuestas
     $("paso-ves").textContent = p.ves || "";
     $("paso-ves").hidden = !p.ves;
     pintarSVG(); pintarOSD();
@@ -126,7 +129,114 @@ async function pintar() {
   });
   $("alfa").hidden = estado.vista !== "superponer";
   $("btn-leyenda").classList.toggle("on", estado.leyenda);
+  if (apr.activo && apr.clave !== clavePaso()) nuevaRonda();
+  pintarApr();
   enviarEstado();
+}
+
+// ---------- modo aprendizaje ----------
+const clavePaso = () => estado.lec + "|" + estado.paso;
+const barajar = a => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const nombre = c => paq.leyenda[c] || "?";
+function numerosPaso() { const p = pasoActual(); return (p.imgs.eco && p.imgs.dibujo && NUMEROS[p.imgs.eco]) || null; }
+
+function nuevaRonda() {
+  const p = pasoActual(), pos = numerosPaso() || {};
+  Object.assign(apr, { clave: clavePaso(), pend: barajar((p.codigos || []).filter(c => pos[c])), hechos: [], aLaPrimera: 0, fallos: 0 });
+  apr.total = apr.pend.length;
+  siguienteApr();
+}
+function siguienteApr() {
+  Object.assign(apr, { actual: apr.pend.shift() ?? null, primera: true, msg: "", mal: null, ver: false });
+  pintarApr(); pintarSVG();
+}
+function activarApr(on) {
+  apr.activo = on;
+  if (on) {
+    estado.vista = "superponer"; estado.alfa = 0.8; $("alfa").value = 80;
+    estado.colocada = true; medir.activo = false;
+    apr.clave = null;
+  }
+  pintar(); pintarOSD();
+}
+function pintarApr() {
+  $("btn-aprender").classList.toggle("on", apr.activo);
+  $("guia").classList.toggle("aprendiendo", apr.activo);
+  document.body.classList.toggle("aprendiendo", apr.activo);
+  const el = $("aprender");
+  el.hidden = !apr.activo;
+  if (!apr.activo) return;
+  const p = pasoActual();
+  let h = `<div class="apr-cab"><span>🎓 Modo aprendizaje</span><button class="mini" data-apr="salir">Salir</button></div><div class="apr-fig">${p.titulo}</div>`;
+  if (!numerosPaso() || !apr.total) {
+    h += `<p class="apr-nota">Este paso no tiene dibujo con números para practicar. Pasa al siguiente corte con ▶.</p>`;
+  } else if (apr.actual == null) {
+    const nota = apr.aLaPrimera === apr.total ? "¡Perfecto!" : apr.aLaPrimera >= apr.total * 0.7 ? "¡Muy bien!" : "Hay que repasar";
+    h += `<div class="apr-fin"><div class="apr-fin-t">${nota}</div><div><b>${apr.aLaPrimera}</b> de <b>${apr.total}</b> a la primera</div></div>
+      <div class="apr-botones"><button data-apr="repetir">↺ Repetir</button><button class="principal" data-apr="siguiente">Siguiente corte ▶</button></div>`;
+  } else {
+    h += `<div class="apr-pide">Señala el número de</div><div class="apr-nombre">${nombre(apr.actual)}</div>
+      <div class="apr-pista">Toca <b>encima del número</b> en la imagen, no la estructura.</div>
+      <div class="apr-msg ${apr.msg.startsWith("✓") ? "bien" : apr.msg ? "mal" : ""}">${apr.msg || "&nbsp;"}</div>
+      <div class="apr-botones"><button data-apr="ver">👁 Ver</button><button data-apr="saltar">Saltar ↷</button></div>`;
+  }
+  if (apr.total) {
+    const n = apr.hechos.length;
+    h += `<div class="apr-progreso"><div class="apr-barra"><span style="width:${(n / apr.total) * 100}%"></span></div>
+      <div>${n} / ${apr.total} · a la primera: ${apr.aLaPrimera} · fallos: ${apr.fallos}</div></div>`;
+  }
+  el.innerHTML = h;
+}
+$("aprender").addEventListener("click", e => {
+  const b = e.target.closest("[data-apr]");
+  if (!b) return;
+  const a = b.dataset.apr;
+  if (a === "salir") activarApr(false);
+  else if (a === "repetir") nuevaRonda();
+  else if (a === "siguiente") { mover(1); }
+  else if (a === "saltar") { apr.pend.push(apr.actual); apr.primera = true; siguienteApr(); }
+  else if (a === "ver") { apr.ver = true; if (apr.primera) { apr.primera = false; apr.fallos++; } apr.msg = `Es el <b>${apr.actual}</b>: está marcado en amarillo`; pintarApr(); pintarSVG(); }
+});
+// posiciones de los números en el lienzo, con un radio de acierto proporcional al tamaño del dibujo
+function numerosEnLienzo() {
+  const pos = numerosPaso();
+  if (!pos || !motor) return { lista: [], r: 0 };
+  const [x0] = motor.deDibujo(0, 0), [x1] = motor.deDibujo(1, 0);
+  const lista = [];
+  for (const [c, pts] of Object.entries(pos)) for (const [u, v] of pts) { const [x, y] = motor.deDibujo(u, v); lista.push({ c: +c, x, y }); }
+  return { lista, r: Math.max(14, (x1 - x0) * 0.032) };
+}
+function tocarApr(q) {
+  if (apr.actual == null) return;
+  const { lista, r } = numerosEnLienzo();
+  let mejor = null, md = 1e9;
+  for (const n of lista) { const d = Math.hypot(n.x - q.x, n.y - q.y); if (d < md) { md = d; mejor = n; } }
+  if (!mejor || md > r * 1.25) { apr.msg = "Ahí no hay ningún número: toca justo encima de uno"; apr.mal = null; pintarApr(); return; }
+  if (mejor.c === apr.actual) {
+    if (apr.primera) apr.aLaPrimera++;
+    apr.hechos.push(apr.actual);
+    apr.msg = `✓ ${apr.actual} · ${nombre(apr.actual)}`; apr.mal = null; apr.ver = false;
+    pintarApr(); pintarSVG();
+    const yo = apr.actual;
+    setTimeout(() => { if (apr.activo && apr.actual === yo) siguienteApr(); }, 900);
+  } else {
+    if (apr.primera) { apr.primera = false; }
+    apr.fallos++;
+    apr.mal = mejor;
+    apr.msg = `✗ Ese es el ${mejor.c} · ${nombre(mejor.c)}`;
+    pintarApr(); pintarSVG();
+  }
+}
+function svgApr() {
+  if (!apr.activo || !estado.colocada) return "";
+  const { lista, r } = numerosEnLienzo();
+  let s = "";
+  for (const n of lista) {
+    if (apr.hechos.includes(n.c)) s += `<circle cx="${n.x}" cy="${n.y}" r="${r}" class="apr-ok"/>`;
+    else if (apr.ver && n.c === apr.actual) s += `<circle cx="${n.x}" cy="${n.y}" r="${r}" class="apr-ver"/>`;
+  }
+  if (apr.mal) s += `<circle cx="${apr.mal.x}" cy="${apr.mal.y}" r="${r}" class="apr-mal"/>`;
+  return s;
 }
 
 // ---------- escala, foco y calibradores (SVG sobre la eco, en coordenadas del lienzo 700×560) ----------
@@ -157,7 +267,7 @@ function pintarSVG() {
     pts.forEach(([x, y], i) => s += `<g class="cal" transform="translate(${x} ${y})" style="--c:${c}"><path d="M -9 0 H 9 M 0 -9 V 9"/>${i ? `<text x="10" y="-8">${n + 1}</text>` : ""}</g>`);
     if (b) filas.push(`<div class="medida-fila" style="color:${c}"><span>${n + 1} · <b>${(Math.hypot(b[0] - a[0], b[1] - a[1]) / motor.ppc() * 10).toFixed(1).replace(".", ",")} mm</b></span><button class="medida-x" data-borrar="${n}" aria-label="Borrar la medida ${n + 1}">✕</button></div>`);
   });
-  $("capa-svg").innerHTML = s;
+  $("capa-svg").innerHTML = s + svgApr();
   const m = $("medida"), ult = medir.lista[medir.lista.length - 1];
   const pista = medir.activo ? `<div class="medida-pista">${ult && ult.length === 1 ? "Toca el segundo punto" : medir.lista.length ? "Toca para otra medida" : "Toca el primer punto"}</div>` : "";
   const todas = medir.lista.length > 1 ? `<button class="medida-todas" data-borrar="todas">Borrar todas</button>` : "";
@@ -252,7 +362,7 @@ function montarConsola() {
   $("btn-congelar").onclick = () => cambiar({ cong: !aj.cong });
   $("btn-color").onclick = () => cambiar({ color: !aj.color });
   $("btn-bn").onclick = () => cambiar({ color: false });
-  $("btn-medir").onclick = () => { medir.activo = !medir.activo; pintarOSD(); pintarSVG(); };
+  $("btn-medir").onclick = () => { if (apr.activo) activarApr(false); medir.activo = !medir.activo; pintarOSD(); pintarSVG(); };
   $("btn-borrar").onclick = () => { medir.lista = []; pintarSVG(); };
   $("medida").addEventListener("click", e => {
     const b = e.target.closest("[data-borrar]");
@@ -265,7 +375,7 @@ function montarConsola() {
   const aLienzo = e => { const svg = $("capa-svg"), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
   let arrastre = null;
   $("capa-svg").addEventListener("pointerdown", e => {
-    if (medir.activo || !aj.color || !hayColor()) return;
+    if (apr.activo || medir.activo || !aj.color || !hayColor()) return;
     const q = aLienzo(e), [cx, cy, cw, ch] = aj.caja;
     const X = q.x / W, Y = q.y / H;
     const tirador = X > cx + cw - 30 / W && X < cx + cw + 10 / W && Y > cy + ch - 30 / H && Y < cy + ch + 10 / H;
@@ -281,6 +391,7 @@ function montarConsola() {
   });
   ["pointerup", "pointercancel"].forEach(ev => $("capa-svg").addEventListener(ev, () => { arrastre = null; }));
   $("capa-svg").addEventListener("pointerdown", e => {
+    if (apr.activo) { const q = aLienzo(e); tocarApr(q); return; }
     if (!medir.activo) return;
     const q = aLienzo(e);
     if (q.x < 0 || q.y < 0 || q.x > W || q.y > H) return;
@@ -340,7 +451,7 @@ function mover(d) {
   paso += d;
   if (paso < 0) { if (l === 0) return; l--; paso = paq.lecciones[l].pasos.length - 1; }
   if (paso >= lec.pasos.length) { if (l === paq.lecciones.length - 1) return; l++; paso = 0; }
-  Object.assign(estado, { lec: l, paso, colocada: false });
+  Object.assign(estado, { lec: l, paso, colocada: apr.activo });
   pintar();
 }
 $("ant").onclick = () => mover(-1);
@@ -351,6 +462,7 @@ $("leccion").onchange = e => { Object.assign(estado, { lec: +e.target.value, pas
 document.querySelectorAll("[data-vista]").forEach(b => b.onclick = () => { estado.vista = b.dataset.vista; pintar(); });
 $("alfa").oninput = e => { estado.alfa = e.target.value / 100; $("cv-dib").style.opacity = estado.alfa; enviarEstado(); };
 $("btn-leyenda").onclick = () => { estado.leyenda = !estado.leyenda; pintar(); };
+$("btn-aprender").onclick = () => activarApr(!apr.activo);
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
   if (e.key === "ArrowRight") mover(1);

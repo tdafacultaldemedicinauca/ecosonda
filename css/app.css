@@ -287,3 +287,55 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .teclas { grid-template-columns: 1fr 1fr 1fr; }
 .tecla small { font-size: .6rem; }
 .tecla.color.on { background: #3a1410; border-color: #ff5a3c; box-shadow: 0 0 10px rgba(255,90,60,.5); color: #ffd9cf; }
+
+/* ---------- disposición: vistas bajo la guía, teclas y modos bajo la imagen, TGC bajo las perillas ---------- */
+.ecografo #equipo { grid-template-areas: "barra barra barra" "izq mon con" "izq bajo con"; grid-template-rows: auto 1fr auto; }
+.ecografo .barra { grid-area: barra; }
+.col-izq { grid-area: izq; display: flex; flex-direction: column; gap: .6rem; min-height: 0; }
+.col-izq .guia { flex: 1; min-height: 0; }
+.monitor { grid-area: mon; }
+.consola { grid-area: con; }
+.consola .tgc { order: 0; }
+.caja-vistas { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .6rem; display: flex; flex-direction: column; gap: .45rem; }
+.caja-et { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #8fa6b4; }
+.caja-vistas .vistas { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.caja-vistas .vistas button { padding: .45em .4em; font-size: .9rem; }
+.caja-vistas #alfa { width: 100%; accent-color: var(--acento); }
+.caja-vistas .nav { display: grid; grid-template-columns: auto 1fr auto; gap: .35rem; border-top: 1px solid var(--borde); padding-top: .5rem; }
+.caja-vistas .nav button.principal { min-width: 0; padding: .5em .4em; font-size: .9rem; }
+.bajo-monitor { grid-area: bajo; display: flex; gap: .6rem; align-items: stretch; background: linear-gradient(#17222c, #0f171e); border: 1px solid var(--borde); border-radius: 14px; padding: .45rem .6rem; }
+.bajo-monitor .teclas { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.bajo-monitor .modos { display: grid; grid-template-columns: auto auto; grid-template-rows: auto 1fr; column-gap: .4rem; row-gap: .15rem; border-left: 1px solid var(--borde); padding-left: .6rem; }
+.bajo-monitor .modos .caja-et { grid-column: 1 / -1; }
+.bajo-monitor .tecla { flex-direction: row; justify-content: center; gap: .45rem; padding: .4rem .7rem; font-size: 1.05rem; }
+.bajo-monitor .tecla small { font-size: .66rem; }
+.ico-bn { display: block; width: 1.4rem; height: 1.15rem; border-radius: 3px; background: linear-gradient(90deg, #111, #eee); }
+.tecla.color:disabled { opacity: .4; }
+@media (orientation: portrait) {
+  .ecografo #equipo { grid-template-areas: "barra" "izq" "mon" "bajo" "con"; grid-template-rows: auto auto 1fr auto auto; grid-template-columns: 1fr; }
+  .col-izq { flex-direction: row; }
+  .col-izq .guia { max-height: 30vh; }
+  .caja-vistas { width: 16rem; }
+  .consola .tgc { flex: 1 1 100%; }
+}
+.ecografo #equipo { grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr) 13.5rem; }
+.bajo-monitor { min-width: 0; }
+.bajo-monitor .teclas { min-width: 0; }
+.bajo-monitor .tecla { padding: .4rem .35rem; gap: .3rem; min-width: 0; }
+.bajo-monitor .tecla small { font-size: .6rem; letter-spacing: .05em; }
+.caja-vistas .vistas button { white-space: nowrap; font-size: .85rem; }
+.caja-vistas #btn-leyenda { grid-column: 1 / -1; }
+.caja-vistas .nav button.principal { white-space: nowrap; font-size: .82rem; overflow: hidden; text-overflow: ellipsis; }
+@media (orientation: portrait) { .ecografo #equipo { grid-template-columns: 1fr; } }
+.bajo-monitor .tecla { flex-direction: column; gap: .1rem; padding: .35rem .3rem; font-size: 1rem; }
+.bajo-monitor .tecla small { font-size: .58rem; white-space: nowrap; }
+.bajo-monitor .modos .tecla { min-width: 5.2rem; }
+.bajo-monitor .tecla small { white-space: normal; text-align: center; line-height: 1.1; }
+.consola { gap: .5rem; }
+.consola .tgc-barras { gap: 0; }
+.consola .tgc-barras input { height: 1rem; }
+@media (orientation: portrait) {
+  .ecografo #equipo { height: auto; min-height: 100dvh; grid-template-rows: auto auto minmax(48vh, 1fr) auto auto; }
+  .consola .perillas { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); }
+  .consola.modo-color .perilla.de-color { display: block; }
+}

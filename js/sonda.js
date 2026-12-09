@@ -1,9 +1,9 @@
-import { unirse, pantallaEncendida } from "./enlace.js?v=202612091236";
-import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js?v=202612091236";
-import { crearMotor } from "./motor.js?v=202612091236";
-import { presentacion } from "./presentacion.js?v=202612091236";
-import { VASOS } from "./vasos.js?v=202612091236";
-import { ALINEADO } from "./alineado.js?v=202612091236";
+import { unirse, pantallaEncendida } from "./enlace.js?v=202612091239";
+import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js?v=202612091239";
+import { crearMotor } from "./motor.js?v=202612091239";
+import { presentacion } from "./presentacion.js?v=202612091239";
+import { VASOS } from "./vasos.js?v=202612091239";
+import { ALINEADO } from "./alineado.js?v=202612091239";
 
 const $ = id => document.getElementById(id);
 const sala = new URLSearchParams(location.search).get("sala");

@@ -1,10 +1,10 @@
-import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091236";
-import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091236";
-import { torsoSVG } from "./torso.js?v=202612091236";
-import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091236";
-import { presentacion } from "./presentacion.js?v=202612091236";
-import { VASOS } from "./vasos.js?v=202612091236";
-import { ALINEADO } from "./alineado.js?v=202612091236";
+import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091239";
+import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091239";
+import { torsoSVG } from "./torso.js?v=202612091239";
+import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091239";
+import { presentacion } from "./presentacion.js?v=202612091239";
+import { VASOS } from "./vasos.js?v=202612091239";
+import { ALINEADO } from "./alineado.js?v=202612091239";
 
 const $ = id => document.getElementById(id);
 const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.75, leyenda: false };
@@ -178,6 +178,7 @@ function pintarOSD() {
   $("btn-medir").classList.toggle("on", medir.activo);
   $("btn-color").classList.toggle("on", aj.color && hayColor());
   $("btn-color").disabled = !hayColor();
+  $("btn-bn").classList.toggle("on", !(aj.color && hayColor()));
   $("o-color").textContent = aj.color && hayColor() ? `COLOR · ±${aj.escala} cm/s` : "";
   $("consola").classList.toggle("modo-color", aj.color && hayColor());
 }
@@ -250,6 +251,7 @@ function montarConsola() {
   $("tgc-cero").onclick = () => cambiar({ tgc: DEF().tgc });
   $("btn-congelar").onclick = () => cambiar({ cong: !aj.cong });
   $("btn-color").onclick = () => cambiar({ color: !aj.color });
+  $("btn-bn").onclick = () => cambiar({ color: false });
   $("btn-medir").onclick = () => { medir.activo = !medir.activo; pintarOSD(); pintarSVG(); };
   $("btn-borrar").onclick = () => { medir.lista = []; pintarSVG(); };
   $("medida").addEventListener("click", e => {

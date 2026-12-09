@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="css/app.css?v=202612091236">
+<link rel="stylesheet" href="css/app.css?v=202612091239">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -57,6 +57,7 @@
     <button id="btn-emparejar" class="enlace" title="Emparejar el móvil"><span id="punto" class="punto"></span><span id="enlace-txt">Sonda sin conectar</span></button>
   </header>
 
+  <div class="col-izq">
   <aside class="guia">
     <div id="guia-foto" class="guia-foto"></div>
     <h2 id="paso-titulo"></h2>
@@ -67,6 +68,23 @@
     <p id="paso-indicacion" class="indicacion"></p>
     <p id="paso-ves" class="ves" hidden></p>
   </aside>
+  <div class="caja-vistas">
+    <div class="caja-et">Vista</div>
+    <div class="vistas" role="group" aria-label="Vista">
+      <button data-vista="eco" class="on">Eco</button>
+      <button data-vista="dibujo">Dibujo</button>
+      <button data-vista="lado">Lado a lado</button>
+      <button data-vista="superponer">Superponer</button>
+      <button id="btn-leyenda">Leyenda</button>
+    </div>
+    <input type="range" id="alfa" min="0" max="100" value="75" aria-label="Intensidad de los trazos" hidden>
+    <div class="nav">
+      <button id="ant" aria-label="Paso anterior">◀</button>
+      <button id="colocada" class="principal">Sonda colocada</button>
+      <button id="sig" aria-label="Paso siguiente">▶</button>
+    </div>
+  </div>
+  </div>
 
   <section class="monitor">
     <div class="osd-barra">
@@ -107,28 +125,19 @@
       <div class="tgc-et"><span>TGC</span><button id="tgc-cero" class="mini" title="Poner el TGC a cero">0</button></div>
       <div class="tgc-barras" id="tgc"></div>
     </div>
+  </aside>
+
+  <footer class="bajo-monitor">
     <div class="teclas">
       <button id="btn-congelar" class="tecla congelar">❄<small>Congelar</small></button>
       <button id="btn-medir" class="tecla">📏<small>Medir</small></button>
-      <button id="btn-color" class="tecla color" title="Doppler color (en las figuras con vasos)"><span class="ico-color"></span><small>Color</small></button>
       <button id="btn-borrar" class="tecla" title="Borra todas las medidas">✕<small>Borrar medidas</small></button>
       <button id="btn-reiniciar" class="tecla">↺<small>Reiniciar</small></button>
     </div>
-  </aside>
-
-  <footer class="mandos">
-    <div class="vistas" role="group" aria-label="Vista">
-      <button data-vista="eco" class="on">Eco</button>
-      <button data-vista="dibujo">Dibujo</button>
-      <button data-vista="lado">Lado a lado</button>
-      <button data-vista="superponer">Superponer</button>
-      <input type="range" id="alfa" min="0" max="100" value="75" aria-label="Intensidad de los trazos" hidden>
-      <button id="btn-leyenda">Leyenda</button>
-    </div>
-    <div class="nav">
-      <button id="ant" aria-label="Paso anterior">◀</button>
-      <button id="colocada" class="principal">Sonda colocada</button>
-      <button id="sig" aria-label="Paso siguiente">▶</button>
+    <div class="modos" role="group" aria-label="Modo">
+      <div class="caja-et">Modo</div>
+      <button id="btn-bn" class="tecla" title="Modo B (escala de grises)"><span class="ico-bn"></span><small>Modo B</small></button>
+      <button id="btn-color" class="tecla color" title="Doppler color (en las figuras con vasos)"><span class="ico-color"></span><small>Doppler color</small></button>
     </div>
   </footer>
 </main>
@@ -145,6 +154,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/ecografo.js?v=202612091236"></script>
+<script type="module" src="js/ecografo.js?v=202612091239"></script>
 </body>
 </html>

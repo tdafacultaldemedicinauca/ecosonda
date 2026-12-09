@@ -1,10 +1,10 @@
-import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091242";
-import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091242";
-import { torsoSVG } from "./torso.js?v=202612091242";
-import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091242";
-import { presentacion } from "./presentacion.js?v=202612091242";
-import { VASOS } from "./vasos.js?v=202612091242";
-import { ALINEADO } from "./alineado.js?v=202612091242";
+import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091244";
+import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091244";
+import { torsoSVG } from "./torso.js?v=202612091244";
+import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091244";
+import { presentacion } from "./presentacion.js?v=202612091244";
+import { VASOS } from "./vasos.js?v=202612091244";
+import { ALINEADO } from "./alineado.js?v=202612091244";
 
 const $ = id => document.getElementById(id);
 const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.75, leyenda: false };

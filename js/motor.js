@@ -252,6 +252,9 @@ export function crearMotor(cvEco, cvDib) {
   let vasos = null, mapaU = null, mapaV = null, haz = null;   // haz: dirección del haz por píxel (x, y intercalados)
   let fuente = null, dibujo = null, trazos = null, caja = [0, 0, 1, 1], modoDib = "original", p = DEF(), clave = "", nit = null, bor = null, den = null;
   const salida = ctx.createImageData(W, H);
+  // cimbreo lento: dos patrones de ruido que se funden uno en otro cada PERIODO_CIMBREO ms
+  const PERIODO_CIMBREO = 260;
+  let cimA = 1, cimB = 2, cimT0 = 0;
   let tCong = 0, raf = 0, ultimo = 0, sucio = true, fps = 0, cuadros = 0, tFps = performance.now();
   const avisos = new Set();
 
@@ -319,6 +322,12 @@ export function crearMotor(cvEco, cvDib) {
     const col = p.color && vasos && mapaU && haz;
     let velA = 0, velV = 0, umbral = 0, sangrado = 0, bx0 = 0, bx1 = 0, by0 = 0, by1 = 0;
     let vW = 0, vId = null, vFx = null, vFy = null, vCtr = null, vArt = null, vPerp = null;
+    let cimF = 0;
+    if (col && vivo) {
+      const ahora = performance.now();
+      if (ahora - cimT0 > PERIODO_CIMBREO) { cimA = cimB; cimB = (Math.random() * MASK) | 0; cimT0 = ahora; }
+      cimF = (ahora - cimT0) / PERIODO_CIMBREO; cimF = cimF * cimF * (3 - 2 * cimF);
+    }
     if (col) {
       const t = (vivo ? performance.now() : tCong) / 1000, fase = (t % 0.86) / 0.86;
       const sist = fase < 0.12 ? fase / 0.12 : Math.exp(-(fase - 0.12) * 7);
@@ -352,7 +361,8 @@ export function crearMotor(cvEco, cvDib) {
           // ruido en grumos de ~4 px (el color de un ecógrafo sale a manchas, no a puntos)
           const rr = (RUIDO[(desp * 3 + (y >> 2) * 211 + (x >> 2)) & MASK] + 2) * 0.25;
           // «cimbreo»: un segundo ruido en grumos de 3 px, distinto en cada cuadro, que hace temblar la velocidad y el borde
-          const r2 = UNI[(desp * 7 + ((y / 3) | 0) * 389 + ((x / 3) | 0) * 13) & MASK];
+          const kc = ((y / 3) | 0) * 389 + ((x / 3) | 0) * 13;
+          const r2 = UNI[(cimA + kc) & MASK] * (1 - cimF) + UNI[(cimB + kc) & MASK] * cimF;
           let vel2 = 0, pinta = false;
           if (vi >= 0) {
             const cosb = vPerp[vi] ? vPerp[vi] : -(vFx[j] * haz[(y * W + x) * 2] + vFy[j] * haz[(y * W + x) * 2 + 1]);   // + = hacia la sonda

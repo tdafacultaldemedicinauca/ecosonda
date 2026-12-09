@@ -1,14 +1,10 @@
 // Presentación al abrir la app: logo de la Facultad, bienvenida a la asignatura y profesorado.
 // Se muestra una vez por sesión; se quita tocando la pantalla o sola al cabo de unos segundos.
 
-const PROFESORADO = [   // ficha oficial 2026-27, asignaturas.uca.es/2026-27/20105065
+const PROFESORADO = [   // elegidos por Santi (09-12-2026)
   "José Arturo Prada Oliveira",
-  "Antonio Ribelles García",
-  "José Carlos García Ortiz",
   "Alfredo Luis Díaz Gómez",
-  "María Cristina García Villar",
-  "María de la Paz Gómez Molinero",
-  "Macarena Sánchez-Carpintero de la Vega",
+  "José Carlos García Ortiz",
 ];
 
 export function presentacion({ segundos = 9, breve = false } = {}) {

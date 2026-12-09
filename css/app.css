@@ -245,3 +245,34 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .pres-et { color: #7f97a7; }
 .pres-prof ul { color: #d3e1ea; }
 .pres-pie { color: #7f97a7; }
+
+/* ---------- paso intermedio: conectar la sonda ---------- */
+.conectar { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1.5rem;
+  background: radial-gradient(circle at 25% 20%, rgba(34,200,240,.12), transparent 45%), #0b1626;
+  font-family: "Avenir Next", "Avenir", "Montserrat", -apple-system, system-ui, sans-serif; transition: opacity .4s; }
+.conectar.fuera { opacity: 0; }
+.con-tarjeta { display: grid; grid-template-columns: auto 1fr; gap: 2.4rem; align-items: center; width: min(52rem, 100%);
+  padding: 2.2rem; border-radius: 24px; color: #e7f1f7;
+  background: linear-gradient(150deg, rgba(28,50,72,.92), rgba(12,26,42,.94)); border: 1px solid rgba(150,200,230,.16);
+  box-shadow: 0 0 60px rgba(34,200,240,.1), 0 24px 60px rgba(0,0,0,.55); }
+.con-qr { text-align: center; }
+.con-qr #qr-grande svg { width: min(17rem, 38vw); height: auto; display: block; background: #fff; border-radius: 16px; padding: .5rem; box-shadow: 0 0 0 4px rgba(34,200,240,.25); }
+.con-qr small { display: block; margin-top: .6rem; color: #7f97a7; font-size: .72rem; word-break: break-all; }
+.con-et { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: #22c8f0; }
+.con-texto h1 { margin: .35rem 0 .8rem; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; letter-spacing: -.01em; }
+.con-texto ol { margin: 0 0 1.2rem; padding-left: 1.3rem; display: grid; gap: .35rem; color: #c3d3dd; font-size: 1.05rem; }
+.con-estado { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem .9rem; border-radius: 999px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(150,200,230,.16); color: #c3d3dd; }
+.con-estado .punto { width: .65rem; height: .65rem; border-radius: 50%; background: #ffb020; animation: parpadeo 1.4s infinite; }
+.con-estado.ok { color: #bff7d0; border-color: rgba(47,220,106,.5); background: rgba(47,220,106,.1); }
+.con-estado.ok .punto { background: #2fdc6a; box-shadow: 0 0 8px #2fdc6a; animation: none; }
+.con-botones { margin-top: 1.4rem; }
+.con-principal { font-size: 1.1rem; font-weight: 600; padding: .8rem 1.6rem; border-radius: 14px;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(150,200,230,.3); color: #e7f1f7; }
+.con-principal.lista { background: #22c8f0; border-color: #22c8f0; color: #04202b; box-shadow: 0 0 24px rgba(34,200,240,.45); }
+.con-nota { margin: 1rem 0 0; font-size: .82rem; color: #7f97a7; line-height: 1.45; }
+@media (max-width: 700px), (orientation: portrait) and (max-width: 900px) {
+  .con-tarjeta { grid-template-columns: 1fr; text-align: center; gap: 1.4rem; padding: 1.5rem; }
+  .con-qr #qr-grande svg { margin: 0 auto; width: min(15rem, 60vw); }
+  .con-texto ol { text-align: left; display: inline-grid; }
+}

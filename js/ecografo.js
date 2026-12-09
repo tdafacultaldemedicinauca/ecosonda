@@ -45,6 +45,7 @@ function arrancar() {
     $("punto").classList.toggle("on", n > 0);
     $("enlace-txt").textContent = n ? (n === 1 ? "Sonda conectada" : n + " sondas conectadas") : "Sonda sin conectar";
     if ($("dlg-emparejar").open) pintarQR();
+    if (!$("conectar").hidden) pintarConectar(n);
   });
   sala.alRecibir(async (msg, c) => {
     if (msg.t === "hola") {
@@ -55,6 +56,7 @@ function arrancar() {
     else if (msg.t === "pide") sala.enviar({ t: "img", nombre: msg.nombre, buf: await paq.bytes(msg.nombre) }, c);
   });
   pantallaEncendida();
+  if (!sessionStorage.getItem("ecosonda.conectado")) abrirConectar();
   motor = crearMotor($("cv-eco"), $("cv-dib"));
   motor.ajustes(aj);
   motor.alSegundo(pintarOSD);
@@ -325,12 +327,39 @@ document.addEventListener("keydown", e => {
 function urlSonda() {
   return new URL("sonda.html?sala=" + sala.codigo, location.href).href;
 }
-function pintarQR() {
+function qrSVG() {
   const qr = qrcode(0, "M");
   qr.addData(urlSonda()); qr.make();
-  $("qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  return qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+}
+function pintarQR() {
+  $("qr").innerHTML = qrSVG();
   $("url-sonda").textContent = urlSonda().replace(/^https?:\/\//, "");
 }
+
+// ---------- paso intermedio: conectar la sonda (opcional) ----------
+let autoCierre = null;
+function abrirConectar() {
+  $("conectar").hidden = false;
+  pintarConectar(sala.conectados());
+}
+function pintarConectar(n) {
+  $("qr-grande").innerHTML = qrSVG();
+  $("url-grande").textContent = urlSonda().replace(/^https?:\/\//, "");
+  $("con-estado").classList.toggle("ok", n > 0);
+  $("con-estado-txt").textContent = n ? (n === 1 ? "Sonda conectada" : n + " sondas conectadas") : "Esperando la sonda…";
+  $("con-empezar").textContent = n ? "Empezar" : "Empezar sin sonda";
+  $("con-empezar").classList.toggle("lista", n > 0);
+  clearTimeout(autoCierre);
+  if (n > 0) autoCierre = setTimeout(cerrarConectar, 2500);   // con la sonda dentro, sigue solo
+}
+function cerrarConectar() {
+  clearTimeout(autoCierre);
+  sessionStorage.setItem("ecosonda.conectado", "1");
+  $("conectar").classList.add("fuera");
+  setTimeout(() => { $("conectar").hidden = true; $("conectar").classList.remove("fuera"); }, 400);
+}
+$("con-empezar").onclick = cerrarConectar;
 $("btn-emparejar").onclick = () => { pintarQR(); $("dlg-emparejar").showModal(); };
 $("btn-olvidar").onclick = async ev => {
   const b = ev.currentTarget;

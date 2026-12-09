@@ -1,10 +1,15 @@
 import { unirse, pantallaEncendida } from "./enlace.js";
 import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js";
+import { crearMotor } from "./motor.js";
+import { presentacion } from "./presentacion.js";
 
 const $ = id => document.getElementById(id);
 const sala = new URLSearchParams(location.search).get("sala");
 const recibidas = new Map();     // imágenes llegadas por la conexión (plan B): nombre → objectURL
 const pedidas = new Set();
+const motor = crearMotor($("s-eco"), $("s-dibujo"));
+let cargadas = "";
+presentacion({ breve: true, segundos: 4 });
 let ultimo = null, paq = null, enlace = null, descargando = false, conectado = false;
 
 function aplicarOrientacion() {
@@ -52,7 +57,8 @@ if (!sala) {
   enlace = unirse(sala);
   enlace.alCambiar(ok => { conectado = ok; pintar(); });
   enlace.alRecibir(msg => {
-    if (msg.t === "estado") { ultimo = msg; pintar(); }
+    if (msg.t === "estado") { ultimo = msg; if (msg.aj) motor.ajustes(msg.aj); pintar(); }
+    else if (msg.t === "ajustes") motor.ajustes(msg.aj);
     else if (msg.t === "codigo") obtenerPaquete(msg.codigo);
     else if (msg.t === "img") {
       recibidas.set(msg.nombre, URL.createObjectURL(new Blob([msg.buf], { type: "image/jpeg" })));
@@ -85,8 +91,8 @@ async function pintar() {
   if (mio !== turno) return;               // llegó un estado más nuevo mientras tanto
   if ((m.eco && !eco) || (m.dibujo && !dib)) { $("marco").hidden = true; aviso("Recibiendo imagen…"); return; }
   const v = !m.eco ? "dibujo" : !m.dibujo ? "eco" : m.vista;
-  $("s-eco").src = eco || dib;
-  $("s-dibujo").src = dib || eco;
+  const clave = (m.eco || "") + "|" + (m.dibujo || "");
+  if (clave !== cargadas) { cargadas = clave; motor.ponerImagenes(eco, dib); }
   $("s-dibujo").style.opacity = v === "dibujo" ? 1 : v === "superponer" ? m.alfa : 0;
   $("marco").hidden = false;
   aviso("");

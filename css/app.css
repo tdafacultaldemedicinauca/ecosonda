@@ -32,7 +32,7 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .pantalla-acceso input { font: inherit; padding: .6em .8em; border-radius: 10px; border: 1px solid var(--borde); background: #000; color: var(--texto); min-width: 14em; }
 
 /* ---------- ecógrafo ---------- */
-.ecografo #equipo { display: grid; height: 100dvh; grid-template: auto 1fr auto / minmax(15rem, 22rem) 1fr; gap: .6rem; padding: .6rem; }
+.ecografo #equipo { display: grid; height: 100dvh; grid-template: auto 1fr auto / minmax(13rem, 19rem) 1fr 13.5rem; gap: .6rem; padding: .6rem; }
 .barra { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .4rem .8rem; }
 .marca { font-weight: 700; color: var(--acento); letter-spacing: .05em; }
 .barra select { font: inherit; background: #000; color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: .3em .5em; max-width: 40%; }
@@ -79,7 +79,11 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .dlg-pie { display: flex; justify-content: space-between; gap: .5rem; }
 
 @media (orientation: portrait) {
-  .ecografo #equipo { grid-template: auto auto 1fr auto / 1fr; }
+  .ecografo #equipo { grid-template: auto auto 1fr auto auto / 1fr; }
+  .consola { flex-direction: row; flex-wrap: wrap; }
+  .consola .perillas { grid-template-columns: repeat(4, 1fr); flex: 1 1 100%; }
+  .consola .tgc { flex: 1; }
+  .consola .teclas { flex: 1; }
   .guia { max-height: 34vh; display: grid; grid-template-columns: 40% 1fr; gap: .6rem; }
   .guia-foto { grid-row: span 3; }
 }
@@ -105,3 +109,75 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .picto-libro { margin: 0; text-align: center; }
 .picto-libro img { width: 100%; border-radius: 6px; display: block; }
 .picto-libro figcaption { font-size: .72rem; color: var(--tenue); margin-top: .25rem; }
+
+/* ---------- consola del ecógrafo (estilo de la maqueta) ---------- */
+.ecografo { --panel: #121c25; --borde: #22323f; --acento: #3fc7e6; background: radial-gradient(ellipse at top, #13202b, #070b0f 70%); }
+.ecografo .pantalla { border: 2px solid #2a3a48; box-shadow: inset 0 0 0 1px #000, 0 6px 24px rgba(0,0,0,.5); }
+.osd-barra { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; align-items: center; background: linear-gradient(#18242f, #111a22); border: 1px solid var(--borde); border-radius: 10px; padding: .35rem .8rem; font: 12.5px/1.4 ui-monospace, Menlo, monospace; color: #8fa6b4; }
+.osd-barra b { color: #e6f2f7; font-weight: 600; }
+.osd-fig { color: var(--acento); }
+.osd-fps { color: #6f8; min-width: 4em; }
+.osd-plano { margin-left: auto; color: #ffd27a; letter-spacing: .08em; }
+.marco canvas { grid-area: 1 / 1; max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; display: block; }
+.marco canvas.sobre { transition: opacity .25s; }
+.capa-svg { grid-area: 1 / 1; width: 100%; height: 100%; z-index: 1; touch-action: none; }
+.capa-svg .tic { stroke: #9ab8c4; stroke-width: 1.5; }
+.capa-svg .tic-txt { fill: #b9cfd8; font: 13px ui-monospace, Menlo, monospace; }
+.capa-svg .foco { fill: var(--acento); }
+.capa-svg .cal path { stroke: #ffe14d; stroke-width: 2; fill: none; }
+.capa-svg .cal text { fill: #ffe14d; font: bold 13px ui-monospace, Menlo, monospace; }
+.capa-svg .cal-linea { stroke: #ffe14d; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.imagenes { inset: .6rem; }
+.congelado { position: absolute; top: .6rem; left: .8rem; z-index: 3; font: bold 13px ui-monospace, Menlo, monospace; color: #8fe3ff; background: rgba(10,40,60,.75); border: 1px solid #3fc7e6; border-radius: 6px; padding: .15rem .5rem; }
+.medida { position: absolute; right: 2.6rem; bottom: .7rem; z-index: 3; font: 14px ui-monospace, Menlo, monospace; color: #ffe14d; background: rgba(30,26,5,.8); border: 1px solid #b9a020; border-radius: 8px; padding: .3rem .7rem; }
+
+.consola { display: flex; flex-direction: column; gap: .7rem; background: linear-gradient(#17222c, #0f171e); border: 1px solid var(--borde); border-radius: 14px; padding: .7rem; overflow: auto; min-height: 0; }
+.perillas { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .4rem; }
+.perilla { text-align: center; min-width: 0; background: #0f171e; border: 1px solid #1d2a35; border-radius: 10px; padding: .3rem .25rem; }
+.per-et { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: #8fa6b4; }
+.per-fila { display: flex; align-items: center; justify-content: space-between; gap: .1rem; }
+.per-b { width: 1.7rem; height: 1.7rem; padding: 0; border-radius: 50%; font-size: 1rem; line-height: 1; background: #1b2834; touch-action: manipulation; }
+.dial { width: 3.4rem; height: 3.4rem; margin: .15rem auto; touch-action: none; cursor: grab; outline: none; }
+.dial svg { width: 100%; height: 100%; display: block; }
+.dial-fondo { fill: none; stroke: #26343f; stroke-width: 6; }
+.dial-arco { fill: none; stroke: var(--acento); stroke-width: 6; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(63,199,230,.7)); }
+.dial-pomo { fill: #2b3a46; stroke: #0b1117; stroke-width: 2; }
+.dial-aguja { stroke: #e8f6fb; stroke-width: 4; stroke-linecap: round; }
+.dial:focus-visible .dial-fondo { stroke: #3a5566; }
+.per-val { font: 12px ui-monospace, Menlo, monospace; color: #e6f2f7; white-space: nowrap; }
+
+.tgc-et { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; letter-spacing: .1em; color: #8fa6b4; }
+.mini { padding: .05rem .5rem; font-size: .75rem; border-radius: 6px; }
+.tgc-barras { display: flex; flex-direction: column; gap: .15rem; margin-top: .25rem; }
+.tgc-barras input { width: 100%; margin: 0; height: 1.25rem; accent-color: var(--acento); }
+
+.teclas { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.tecla { display: flex; flex-direction: column; align-items: center; gap: .1rem; font-size: 1.15rem; padding: .45rem .2rem; background: linear-gradient(#22313d, #18232d); border-radius: 10px; box-shadow: 0 2px 0 #070b0f; }
+.tecla small { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: #a9bcc7; }
+.tecla.on { background: #0f3a4a; border-color: var(--acento); color: #bff1ff; box-shadow: 0 0 10px rgba(63,199,230,.5); }
+.tecla.on small { color: #bff1ff; }
+.tecla.congelar.on { background: #12324a; }
+
+/* ---------- presentación ---------- */
+.presentacion { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1.2rem; background: radial-gradient(ellipse at center, #16242f, #05080a 75%); transition: opacity .6s; animation: pres-in .6s ease-out; }
+.presentacion.fuera { opacity: 0; pointer-events: none; }
+@keyframes pres-in { from { opacity: 0; } }
+.pres-tarjeta { width: min(40rem, 100%); max-height: 100%; overflow: auto; background: #fff; color: #1c2a33; border-radius: 18px; padding: 1.6rem 1.8rem 1.2rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: pres-sube .8s ease-out; }
+@keyframes pres-sube { from { transform: translateY(18px); opacity: 0; } }
+.pres-logo { width: min(26rem, 90%); height: auto; }
+.pres-asig { margin-top: .4rem; color: #08668a; font-weight: 600; letter-spacing: .02em; }
+.pres-titulo { margin: .5rem 0 .2rem; font-size: 2.3rem; color: #1c2a33; }
+.pres-titulo span { color: #d2701a; }
+.pres-bienvenida { line-height: 1.5; margin: .4rem auto .9rem; max-width: 33rem; color: #33464f; }
+.pres-prof { border-top: 1px solid #e3e8eb; padding-top: .7rem; }
+.pres-et { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #8a959b; margin-bottom: .3rem; }
+.pres-prof ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; font-size: .92rem; }
+.pres-pie { margin-top: 1rem; font-size: .8rem; color: #8a959b; animation: parpadeo 1.6s infinite; }
+@keyframes parpadeo { 50% { opacity: .35; } }
+.presentacion.breve .pres-titulo { font-size: 1.9rem; }
+@media (max-width: 520px) { .pres-prof ul { grid-template-columns: 1fr; } .pres-tarjeta { padding: 1.2rem; } }
+
+/* sonda con lienzos */
+.sonda-marco canvas { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sonda-marco canvas.sobre { transition: opacity .25s; }
+.consola .teclas { order: 1; } .consola .tgc { order: 2; }

@@ -46,25 +46,50 @@
   </aside>
 
   <section class="monitor">
+    <div class="osd-barra">
+      <span id="osd-fig" class="osd-fig"></span>
+      <span>Convex 3,5 MHz</span>
+      <span>G <b id="o-gan"></b> dB</span>
+      <span>Prof. <b id="o-prof"></b> cm</span>
+      <span>Foco <b id="o-foco"></b> cm</span>
+      <span>Zoom <b id="o-zoom"></b></span>
+      <span id="o-fps" class="osd-fps"></span>
+      <span id="osd-plano" class="osd-plano"></span>
+    </div>
     <div class="pantalla" id="pantalla">
-      <div class="osd osd-iz">
-        <div id="osd-fig"></div><div>C 3.5 MHz</div><div>G 62 · DR 60</div>
-      </div>
-      <div class="osd osd-de" id="osd-plano"></div>
       <div id="espera" class="espera">
         <div class="espera-txt"></div>
         <button id="colocada-grande" class="boton-grande">▶&nbsp; Sonda colocada</button>
       </div>
       <div id="imagenes" class="imagenes" hidden>
         <div class="capa-par" id="par">
-          <div class="marco"><img id="img-eco" alt="Ecografía"><img id="img-dibujo" class="sobre" alt="Dibujo"></div>
-          <div class="marco" id="marco-2" hidden><img id="img-dibujo-2" alt="Dibujo"></div>
+          <div class="marco" id="marco-1">
+            <canvas id="cv-eco" aria-label="Ecografía"></canvas>
+            <canvas id="cv-dib" class="sobre" aria-label="Dibujo"></canvas>
+            <svg id="capa-svg" class="capa-svg" viewBox="0 0 700 560" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div class="marco" id="marco-2" hidden></div>
         </div>
-        <div class="regla" id="regla"></div>
       </div>
+      <div id="congelado" class="congelado" hidden>❄ CONGELADO</div>
+      <div id="medida" class="medida" hidden></div>
       <div class="leyenda" id="leyenda" hidden></div>
     </div>
   </section>
+
+  <aside class="consola" id="consola">
+    <div class="perillas" id="perillas"></div>
+    <div class="tgc">
+      <div class="tgc-et"><span>TGC</span><button id="tgc-cero" class="mini" title="Poner el TGC a cero">0</button></div>
+      <div class="tgc-barras" id="tgc"></div>
+    </div>
+    <div class="teclas">
+      <button id="btn-congelar" class="tecla congelar">❄<small>Congelar</small></button>
+      <button id="btn-medir" class="tecla">📏<small>Medir</small></button>
+      <button id="btn-borrar" class="tecla">✕<small>Borrar</small></button>
+      <button id="btn-reiniciar" class="tecla">↺<small>Reiniciar</small></button>
+    </div>
+  </aside>
 
   <footer class="mandos">
     <div class="vistas" role="group" aria-label="Vista">

@@ -7,6 +7,9 @@ export const PROFESORADO = [   // elegidos por Santi (09-12-2026)
   "José Carlos García Ortiz",
 ];
 
+// Santi pidió el 09-12-2026 no mostrar los nombres «por el momento»: poner true para que vuelvan
+export const MOSTRAR_PROFESORADO = false;
+
 export function presentacion({ segundos = 9, breve = false } = {}) {
   if (sessionStorage.getItem("ecosonda.presentada")) return;
   sessionStorage.setItem("ecosonda.presentada", "1");
@@ -21,7 +24,7 @@ export function presentacion({ segundos = 9, breve = false } = {}) {
         asignatura del Grado en Medicina de la Universidad de Cádiz.<br>
         En Eco uca el móvil hace de sonda y la tablet de ecógrafo: coloca la sonda como indica la guía,
         ajusta la ganancia y la profundidad, y aprende a reconocer cada corte.</p>
-      ${breve ? "" : `<div class="pres-prof">
+      ${breve || !MOSTRAR_PROFESORADO ? "" : `<div class="pres-prof">
         <div class="pres-et">Profesorado</div>
         <ul>${PROFESORADO.map(n => `<li>${n}</li>`).join("")}</ul>
       </div>`}

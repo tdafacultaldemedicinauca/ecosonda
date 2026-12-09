@@ -85,3 +85,4 @@
 .papel.entrar svg { width: 5.2rem; height: 5.2rem; }
 .pista-sonda { margin: .4rem .3rem 0; font-size: .88rem; line-height: 1.45; color: #8ea4b3; }
 @media (max-width: 480px) { .papel.entrar { padding: 1.2rem; } .papel.entrar h2 { font-size: 1.5rem; } .papel.entrar svg { width: 3.4rem; height: 3.4rem; } .pista-sonda { text-align: center; } }
+.pie.sin-profes { grid-template-columns: auto 1fr; }

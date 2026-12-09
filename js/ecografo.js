@@ -1,9 +1,9 @@
-import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js";
-import { crearSala, pantallaEncendida } from "./enlace.js";
-import { torsoSVG } from "./torso.js";
-import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js";
-import { presentacion } from "./presentacion.js";
-import { ALINEADO } from "./alineado.js";
+import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091212";
+import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091212";
+import { torsoSVG } from "./torso.js?v=202612091212";
+import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091212";
+import { presentacion } from "./presentacion.js?v=202612091212";
+import { ALINEADO } from "./alineado.js?v=202612091212";
 
 const $ = id => document.getElementById(id);
 const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.75, leyenda: false };
@@ -56,7 +56,7 @@ function arrancar() {
     else if (msg.t === "pide") sala.enviar({ t: "img", nombre: msg.nombre, buf: await paq.bytes(msg.nombre) }, c);
   });
   pantallaEncendida();
-  if (!sessionStorage.getItem("ecosonda.conectado")) abrirConectar();
+  abrirConectar();   // cada vez que se abre el ecógrafo (se puede saltar)
   motor = crearMotor($("cv-eco"), $("cv-dib"));
   motor.ajustes(aj);
   motor.alSegundo(pintarOSD);
@@ -350,8 +350,6 @@ function pintarConectar(n) {
   $("con-estado-txt").textContent = n ? (n === 1 ? "Sonda conectada" : n + " sondas conectadas") : "Esperando la sonda…";
   $("con-empezar").textContent = n ? "Empezar" : "Empezar sin sonda";
   $("con-empezar").classList.toggle("lista", n > 0);
-  clearTimeout(autoCierre);
-  if (n > 0) autoCierre = setTimeout(cerrarConectar, 2500);   // con la sonda dentro, sigue solo
 }
 function cerrarConectar() {
   clearTimeout(autoCierre);

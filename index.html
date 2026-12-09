@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/inicio.css">
+<link rel="stylesheet" href="css/app.css?v=202612091212">
+<link rel="stylesheet" href="css/inicio.css?v=202612091212">
 </head>
 <body class="inicio">
   <svg class="fondo" viewBox="0 0 200 200" aria-hidden="true">
@@ -55,7 +55,7 @@
   </main>
 
   <script type="module">
-    import { presentacion, PROFESORADO } from "./js/presentacion.js";
+    import { presentacion, PROFESORADO } from "./js/presentacion.js?v=202612091212";
     document.getElementById("profes").innerHTML = PROFESORADO.map(n => `<li>${n}</li>`).join("");
     presentacion();
   </script>

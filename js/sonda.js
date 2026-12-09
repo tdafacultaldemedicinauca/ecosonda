@@ -1,8 +1,8 @@
-import { unirse, pantallaEncendida } from "./enlace.js";
-import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js";
-import { crearMotor } from "./motor.js";
-import { presentacion } from "./presentacion.js";
-import { ALINEADO } from "./alineado.js";
+import { unirse, pantallaEncendida } from "./enlace.js?v=202612091212";
+import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js?v=202612091212";
+import { crearMotor } from "./motor.js?v=202612091212";
+import { presentacion } from "./presentacion.js?v=202612091212";
+import { ALINEADO } from "./alineado.js?v=202612091212";
 
 const $ = id => document.getElementById(id);
 const sala = new URLSearchParams(location.search).get("sala");

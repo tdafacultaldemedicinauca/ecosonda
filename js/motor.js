@@ -89,6 +89,20 @@ function preparar(img) {
   return { w, h, he, nitida: aLienzo(g), borrosa: aLienzo(b) };
 }
 
+/** Dibujo del libro → trazos de color: el blanco se vuelve transparente, las líneas y los números en cian. */
+function aTrazos(img) {
+  const w = img.naturalWidth, h = img.naturalHeight, c = lienzo(w, h), x = c.getContext("2d", { willReadFrequently: true });
+  x.drawImage(img, 0, 0);
+  const id = x.getImageData(0, 0, w, h), d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const L = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255;
+    const a = L > 0.9 ? 0 : L > 0.55 ? (0.9 - L) * 0.9 : 0.35 + (0.55 - L) * 1.2;   // rellenos grises suaves, líneas fuertes
+    d[i] = 70; d[i + 1] = 225; d[i + 2] = 255; d[i + 3] = Math.min(1, a) * 255;
+  }
+  x.putImageData(id, 0, 0);
+  return c;
+}
+
 /**
  * Crea el motor sobre un canvas de eco (y opcionalmente otro para el dibujo, con la misma geometría).
  * Devuelve { ponerImagenes(eco, dibujo), ajustes(p), mapa(), cmEn(y), yDe(cm), destruir() }.
@@ -99,7 +113,7 @@ export function crearMotor(cvEco, cvDib) {
   const tmp = lienzo(W, H), tctx = tmp.getContext("2d", { willReadFrequently: true });
   let dctx = null;
   if (cvDib) { cvDib.width = W; cvDib.height = H; dctx = cvDib.getContext("2d"); }
-  let fuente = null, dibujo = null, p = DEF(), clave = "", nit = null, bor = null, den = null;
+  let fuente = null, dibujo = null, trazos = null, caja = [0, 0, 1, 1], modoDib = "original", p = DEF(), clave = "", nit = null, bor = null, den = null;
   const salida = ctx.createImageData(W, H);
   let raf = 0, ultimo = 0, sucio = true, fps = 0, cuadros = 0, tFps = performance.now();
   const avisos = new Set();
@@ -141,8 +155,11 @@ export function crearMotor(cvEco, cvDib) {
     dctx.setTransform(1, 0, 0, 1, 0, 0);
     dctx.fillStyle = "#000"; dctx.fillRect(0, 0, W, H);
     if (!dibujo) return;
+    const tr = modoDib === "trazos" && trazos;
+    if (tr) dctx.clearRect(0, 0, W, H);          // en «Superponer» solo los trazos, fondo transparente
     dctx.setTransform(g.s, 0, 0, g.s, g.x0, g.y0);
-    dctx.drawImage(dibujo, 0, 0, dim.w, dim.h);   // el dibujo se ajusta al tamaño de la eco
+    const [cx, cy, cw, ch] = fuente ? caja : [0, 0, 1, 1];
+    dctx.drawImage(tr ? trazos : dibujo, cx * dim.w, cy * dim.h, cw * dim.w, ch * dim.h);
   }
 
   function pintar(vivo) {
@@ -192,12 +209,14 @@ export function crearMotor(cvEco, cvDib) {
 
   let turno = 0;
   return {
-    async ponerImagenes(srcEco, srcDib) {
+    /** "original" (dibujo del libro) o "trazos" (líneas de color con fondo transparente, para superponer) */
+    modoDibujo(m) { if (m !== modoDib) { modoDib = m; clave = ""; sucio = true; if (!fuente) transformar(); } },
+    async ponerImagenes(srcEco, srcDib, cajaDib) {
       const mio = ++turno;
       const [e, d] = await Promise.all([cargar(srcEco), cargar(srcDib)]);
       if (mio !== turno) return;
       fuente = e ? preparar(e) : null;
-      dibujo = d;
+      dibujo = d; trazos = d ? aTrazos(d) : null; caja = cajaDib || [0, 0, 1, 1];
       clave = ""; sucio = true;
       if (!fuente) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); }
       pintar(false);

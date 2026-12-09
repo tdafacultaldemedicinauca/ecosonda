@@ -1,9 +1,21 @@
 {
-  "name": "EcoSonda",
-  "short_name": "EcoSonda",
+  "name": "Eco uca · Simulador de ecografía",
+  "short_name": "Eco uca",
   "start_url": "./ecografo.html",
   "display": "standalone",
-  "background_color": "#05080a",
+  "background_color": "#0b1a2e",
   "theme_color": "#05080a",
-  "lang": "es"
+  "lang": "es",
+  "icons": [
+    {
+      "src": "img/icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

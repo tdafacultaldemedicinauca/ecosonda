@@ -32,7 +32,7 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .pantalla-acceso input { font: inherit; padding: .6em .8em; border-radius: 10px; border: 1px solid var(--borde); background: #000; color: var(--texto); min-width: 14em; }
 
 /* ---------- ecógrafo ---------- */
-.ecografo #equipo { display: grid; height: 100dvh; grid-template: auto 1fr auto / minmax(13rem, 19rem) 1fr 13.5rem; gap: .6rem; padding: .6rem; }
+.ecografo #equipo { display: grid; height: 100dvh; grid-template: auto 1fr auto / minmax(11rem, 15rem) 1fr 13.5rem; gap: .6rem; padding: .6rem; }
 .barra { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .4rem .8rem; }
 .marca { font-weight: 700; color: var(--acento); letter-spacing: .05em; }
 .barra select { font: inherit; background: #000; color: var(--texto); border: 1px solid var(--borde); border-radius: 8px; padding: .3em .5em; max-width: 40%; }
@@ -42,13 +42,13 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .punto.on { background: #2fdc6a; box-shadow: 0 0 8px #2fdc6a; }
 
 .guia { background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: .8rem; overflow: auto; }
-.guia-foto > img { width: 100%; border-radius: 8px; display: block; background: #000; }
+.guia-foto > img { width: 100%; max-height: 24vh; object-fit: contain; border-radius: 8px; display: block; background: #000; }
 
-.guia h2 { font-size: 1.1rem; margin: .8rem 0 .4rem; }
+.guia h2 { font-size: 1rem; margin: .8rem 0 .4rem; }
 .ficha { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; margin: 0 0 .6rem; font-size: .9rem; }
 .ficha dt { color: var(--tenue); }
 .ficha dd { margin: 0; }
-.indicacion { line-height: 1.45; }
+.indicacion { line-height: 1.4; font-size: .9rem; }
 
 .monitor { display: flex; flex-direction: column; gap: .5rem; min-height: 0; }
 .pantalla { position: relative; flex: 1; min-height: 0; background: #000; border: 1px solid var(--borde); border-radius: 12px; overflow: hidden; display: grid; place-items: center; }
@@ -105,7 +105,7 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .boton-grande:active { transform: scale(.97); }
 @keyframes latido { 0% { box-shadow: 0 0 0 0 rgba(54,214,195,.55); } 70% { box-shadow: 0 0 0 26px rgba(54,214,195,0); } 100% { box-shadow: 0 0 0 0 rgba(54,214,195,0); } }
 .torso-caja { display: grid; grid-template-columns: 1fr 42%; gap: .5rem; align-items: center; background: #000; border-radius: 8px; padding: .4rem; }
-.torso-caja svg.torso { width: 100%; max-height: 38vh; }
+.torso-caja svg.torso { width: 100%; max-height: 22vh; }
 .picto-libro { margin: 0; text-align: center; }
 .picto-libro img { width: 100%; border-radius: 6px; display: block; }
 .picto-libro figcaption { font-size: .72rem; color: var(--tenue); margin-top: .25rem; }
@@ -124,8 +124,8 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .capa-svg .tic { stroke: #9ab8c4; stroke-width: 1.5; }
 .capa-svg .tic-txt { fill: #b9cfd8; font: 13px ui-monospace, Menlo, monospace; }
 .capa-svg .foco { fill: var(--acento); }
-.capa-svg .cal path { stroke: #ffe14d; stroke-width: 2; fill: none; }
-.capa-svg .cal text { fill: #ffe14d; font: bold 13px ui-monospace, Menlo, monospace; }
+.capa-svg .cal path { stroke: var(--c, #ffe14d); stroke-width: 2; fill: none; }
+.capa-svg .cal text { fill: var(--c, #ffe14d); font: bold 13px ui-monospace, Menlo, monospace; }
 .capa-svg .cal-linea { stroke: #ffe14d; stroke-width: 1.5; stroke-dasharray: 5 4; }
 .imagenes { inset: .6rem; }
 .congelado { position: absolute; top: .6rem; left: .8rem; z-index: 3; font: bold 13px ui-monospace, Menlo, monospace; color: #8fe3ff; background: rgba(10,40,60,.75); border: 1px solid #3fc7e6; border-radius: 6px; padding: .15rem .5rem; }
@@ -181,3 +181,28 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
 .sonda-marco canvas { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .sonda-marco canvas.sobre { transition: opacity .25s; }
 .consola .teclas { order: 1; } .consola .tgc { order: 2; }
+
+/* guía más compacta: el pictograma del libro debajo del torso */
+.torso-caja { grid-template-columns: 1fr 1fr; }
+.picto-libro figcaption { font-size: .62rem; }
+.guia .ves { font-size: .85rem; }
+/* logo Eco uca */
+.marca { display: flex; align-items: center; gap: .35rem; color: #fff; }
+.marca img { width: 24px; height: 24px; border-radius: 6px; }
+.marca span { color: var(--acento); }
+.portada-logo, .acceso-logo { width: min(18rem, 70vw); border-radius: 22px; margin: 0 auto; display: block; }
+.pres-app { display: flex; align-items: center; justify-content: center; gap: .8rem; margin: .7rem 0 .3rem; }
+.pres-app img { width: 4.2rem; height: 4.2rem; border-radius: 16px; box-shadow: 0 4px 14px rgba(8,40,70,.35); }
+.pres-app > div { text-align: left; }
+.pres-app .pres-titulo { margin: 0; line-height: 1; }
+.pres-titulo span { color: #11b6dd; }
+.pres-sub { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #6b7c86; margin-top: .25rem; }
+.medida { display: flex; flex-direction: column; gap: .1rem; max-height: 50%; overflow: auto; }
+.medida-pista { color: #cbb; font-size: 12px; }
+.medida-fila { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.medida-x { padding: .1rem .45rem; font-size: .8rem; line-height: 1.2; border-radius: 6px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.25); color: #fff; }
+.medida-todas { margin-top: .25rem; padding: .25rem .6rem; font-size: .78rem; border-radius: 6px; background: #3a1420; border-color: #e5004f; color: #ffd6e2; }
+.mandos { flex-wrap: nowrap; }
+.vistas button { padding: .5em .8em; }
+.vistas input[type=range] { width: 7rem; }
+.nav button.principal { min-width: 10em; }

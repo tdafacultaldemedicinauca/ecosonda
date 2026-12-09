@@ -7,7 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#05080a">
 <link rel="manifest" href="manifest.webmanifest">
-<title>EcoSonda · Ecógrafo</title>
+<title>Eco uca · Ecógrafo</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="stylesheet" href="css/app.css">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -16,7 +19,7 @@
 <body class="ecografo">
 
 <section id="acceso" class="pantalla-acceso" hidden>
-  <h1>EcoSonda</h1>
+  <img class="acceso-logo" src="img/logo-ecouca.jpg" alt="Eco uca · Simulador de ecografía">
   <p>Escribe el código de clase para descargar las lecciones.</p>
   <form id="form-codigo">
     <input id="codigo" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="código de clase" required>
@@ -27,7 +30,7 @@
 
 <main id="equipo" hidden>
   <header class="barra">
-    <div class="marca">EcoSonda</div>
+    <div class="marca"><img src="img/icono-32.png" alt=""> Eco <span>uca</span></div>
     <select id="leccion" aria-label="Lección"></select>
     <div id="paso-num" class="dato"></div>
     <div class="dato" id="reloj"></div>
@@ -86,7 +89,7 @@
     <div class="teclas">
       <button id="btn-congelar" class="tecla congelar">❄<small>Congelar</small></button>
       <button id="btn-medir" class="tecla">📏<small>Medir</small></button>
-      <button id="btn-borrar" class="tecla">✕<small>Borrar</small></button>
+      <button id="btn-borrar" class="tecla" title="Borra todas las medidas">✕<small>Borrar medidas</small></button>
       <button id="btn-reiniciar" class="tecla">↺<small>Reiniciar</small></button>
     </div>
   </aside>
@@ -97,7 +100,7 @@
       <button data-vista="dibujo">Dibujo</button>
       <button data-vista="lado">Lado a lado</button>
       <button data-vista="superponer">Superponer</button>
-      <input type="range" id="alfa" min="0" max="100" value="50" aria-label="Mezcla" hidden>
+      <input type="range" id="alfa" min="0" max="100" value="75" aria-label="Intensidad de los trazos" hidden>
       <button id="btn-leyenda">Leyenda</button>
     </div>
     <div class="nav">

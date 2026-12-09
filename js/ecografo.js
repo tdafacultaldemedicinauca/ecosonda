@@ -3,12 +3,13 @@ import { crearSala, pantallaEncendida } from "./enlace.js";
 import { torsoSVG } from "./torso.js";
 import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js";
 import { presentacion } from "./presentacion.js";
+import { ALINEADO } from "./alineado.js";
 
 const $ = id => document.getElementById(id);
-const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.5, leyenda: false };
+const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.75, leyenda: false };
 let paq, sala, motor, cargadas = "";
 let aj = sanear(JSON.parse(localStorage.getItem("ecosonda.ajustes") || "null"));
-const medir = { activo: false, puntos: [] };
+const medir = { activo: false, lista: [] };   // lista de medidas: cada una [[x,y]] o [[x,y],[x,y]]
 presentacion();
 
 // ---------- arranque ----------
@@ -100,7 +101,8 @@ async function pintar() {
     const dib = p.imgs.dibujo ? await paq.url(p.imgs.dibujo) : "";
     const v = !eco ? "dibujo" : !dib ? "eco" : estado.vista;
     const clave = (p.imgs.eco || "") + "|" + (p.imgs.dibujo || "");
-    if (clave !== cargadas) { cargadas = clave; medir.puntos = []; motor.ponerImagenes(eco, dib); }
+    if (clave !== cargadas) { cargadas = clave; medir.lista = []; motor.ponerImagenes(eco, dib, ALINEADO[p.imgs.eco]); }
+    motor.modoDibujo(v === "superponer" ? "trazos" : "original");
     const lado = v === "lado";
     $("marco-2").hidden = !lado;
     (lado ? $("marco-2") : $("marco-1")).insertBefore($("cv-dib"), lado ? null : $("capa-svg"));
@@ -136,22 +138,20 @@ function pintarSVG() {
   }
   const yf = motor.yDe(aj.foco);
   s += `<path d="M ${W - 2} ${yf} l -11 -7 v 14 z" class="foco"/>`;
-  const pts = medir.puntos;
-  if (pts.length) {
-    const [a, b] = pts;
-    if (b) s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="cal-linea"/>`;
-    pts.forEach(([x, y], i) => s += `<g class="cal" transform="translate(${x} ${y})"><path d="M -9 0 H 9 M 0 -9 V 9"/><text x="10" y="-8">${i ? "B" : "A"}</text></g>`);
-  }
+  const COL = ["#ffe14d", "#7dff8a", "#ff9ad5", "#8fd8ff", "#ffb35c", "#c9a8ff"];
+  const filas = [];
+  medir.lista.forEach((pts, n) => {
+    const c = COL[n % COL.length], [a, b] = pts;
+    if (b) s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="cal-linea" style="stroke:${c}"/>`;
+    pts.forEach(([x, y], i) => s += `<g class="cal" transform="translate(${x} ${y})" style="--c:${c}"><path d="M -9 0 H 9 M 0 -9 V 9"/>${i ? `<text x="10" y="-8">${n + 1}</text>` : ""}</g>`);
+    if (b) filas.push(`<div class="medida-fila" style="color:${c}"><span>${n + 1} · <b>${(Math.hypot(b[0] - a[0], b[1] - a[1]) / motor.ppc() * 10).toFixed(1).replace(".", ",")} mm</b></span><button class="medida-x" data-borrar="${n}" aria-label="Borrar la medida ${n + 1}">✕</button></div>`);
+  });
   $("capa-svg").innerHTML = s;
-  const m = $("medida");
-  if (pts.length === 2) {
-    const mm = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) / motor.ppc() * 10;
-    m.innerHTML = `Distancia <b>${mm.toFixed(1).replace(".", ",")} mm</b>`;
-    m.hidden = false;
-  } else {
-    m.innerHTML = medir.activo ? (pts.length ? "Toca el punto B" : "Toca el punto A") : "";
-    m.hidden = !medir.activo;
-  }
+  const m = $("medida"), ult = medir.lista[medir.lista.length - 1];
+  const pista = medir.activo ? `<div class="medida-pista">${ult && ult.length === 1 ? "Toca el segundo punto" : medir.lista.length ? "Toca para otra medida" : "Toca el primer punto"}</div>` : "";
+  const todas = medir.lista.length > 1 ? `<button class="medida-todas" data-borrar="todas">Borrar todas</button>` : "";
+  m.innerHTML = filas.join("") + todas + pista;
+  m.hidden = !m.innerHTML;
 }
 
 function pintarOSD() {
@@ -174,6 +174,8 @@ const PERILLAS = [
 ];
 
 function cambiar(nuevo, { guardar = true } = {}) {
+  // al descongelar o cambiar la escala, las medidas dejan de valer (como en un equipo real)
+  if (nuevo.cong === false || ("prof" in nuevo && nuevo.prof !== aj.prof) || ("zoom" in nuevo && nuevo.zoom !== aj.zoom)) medir.lista = [];
   aj = sanear({ ...aj, ...nuevo });
   if (aj.foco > aj.prof) aj.foco = aj.prof;
   motor.ajustes(aj);
@@ -228,9 +230,15 @@ function montarConsola() {
   });
   $("tgc-cero").onclick = () => cambiar({ tgc: DEF().tgc });
   $("btn-congelar").onclick = () => cambiar({ cong: !aj.cong });
-  $("btn-medir").onclick = () => { medir.activo = !medir.activo; if (medir.activo && medir.puntos.length === 2) medir.puntos = []; pintarOSD(); pintarSVG(); };
-  $("btn-borrar").onclick = () => { medir.puntos = []; pintarSVG(); };
-  $("btn-reiniciar").onclick = () => { medir.puntos = []; cambiar({ ...DEF(), cong: aj.cong }); };
+  $("btn-medir").onclick = () => { medir.activo = !medir.activo; pintarOSD(); pintarSVG(); };
+  $("btn-borrar").onclick = () => { medir.lista = []; pintarSVG(); };
+  $("medida").addEventListener("click", e => {
+    const b = e.target.closest("[data-borrar]");
+    if (!b) return;
+    if (b.dataset.borrar === "todas") medir.lista = []; else medir.lista.splice(+b.dataset.borrar, 1);
+    pintarSVG();
+  });
+  $("btn-reiniciar").onclick = () => { medir.lista = []; cambiar({ ...DEF(), cong: aj.cong }); };
   // calibradores: tocar sobre la eco con «Medir» activo
   $("capa-svg").addEventListener("pointerdown", e => {
     if (!medir.activo) return;
@@ -238,9 +246,10 @@ function montarConsola() {
     pt.x = e.clientX; pt.y = e.clientY;
     const q = pt.matrixTransform(svg.getScreenCTM().inverse());
     if (q.x < 0 || q.y < 0 || q.x > W || q.y > H) return;
-    if (medir.puntos.length >= 2) medir.puntos = [];
-    medir.puntos.push([q.x, q.y]);
-    if (medir.puntos.length === 2 && !aj.cong) cambiar({ cong: true });   // como en un equipo real: se mide congelado
+    const ult = medir.lista[medir.lista.length - 1];
+    if (ult && ult.length === 1) ult.push([q.x, q.y]);
+    else medir.lista.push([[q.x, q.y]]);
+    if (!aj.cong) cambiar({ cong: true });   // como en un equipo real: se mide con la imagen congelada
     pintarSVG();
   });
   pintarPerillas(); pintarOSD();

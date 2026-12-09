@@ -2,6 +2,7 @@ import { unirse, pantallaEncendida } from "./enlace.js";
 import { descargar, paqueteAlDia, codigoGuardado } from "./paquete.js";
 import { crearMotor } from "./motor.js";
 import { presentacion } from "./presentacion.js";
+import { ALINEADO } from "./alineado.js";
 
 const $ = id => document.getElementById(id);
 const sala = new URLSearchParams(location.search).get("sala");
@@ -92,7 +93,8 @@ async function pintar() {
   if ((m.eco && !eco) || (m.dibujo && !dib)) { $("marco").hidden = true; aviso("Recibiendo imagen…"); return; }
   const v = !m.eco ? "dibujo" : !m.dibujo ? "eco" : m.vista;
   const clave = (m.eco || "") + "|" + (m.dibujo || "");
-  if (clave !== cargadas) { cargadas = clave; motor.ponerImagenes(eco, dib); }
+  if (clave !== cargadas) { cargadas = clave; motor.ponerImagenes(eco, dib, ALINEADO[m.eco]); }
+  motor.modoDibujo(v === "superponer" ? "trazos" : "original");
   $("s-dibujo").style.opacity = v === "dibujo" ? 1 : v === "superponer" ? m.alfa : 0;
   $("marco").hidden = false;
   aviso("");

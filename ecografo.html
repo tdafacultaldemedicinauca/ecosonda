@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/icono-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icono-192.png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
-<link rel="stylesheet" href="css/app.css?v=202612091212">
+<link rel="stylesheet" href="css/app.css?v=202612091236">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -76,6 +76,7 @@
       <span>Prof. <b id="o-prof"></b> cm</span>
       <span>Foco <b id="o-foco"></b> cm</span>
       <span>Zoom <b id="o-zoom"></b></span>
+      <span id="o-color" class="osd-color"></span>
       <span id="o-fps" class="osd-fps"></span>
       <span id="osd-plano" class="osd-plano"></span>
     </div>
@@ -109,6 +110,7 @@
     <div class="teclas">
       <button id="btn-congelar" class="tecla congelar">❄<small>Congelar</small></button>
       <button id="btn-medir" class="tecla">📏<small>Medir</small></button>
+      <button id="btn-color" class="tecla color" title="Doppler color (en las figuras con vasos)"><span class="ico-color"></span><small>Color</small></button>
       <button id="btn-borrar" class="tecla" title="Borra todas las medidas">✕<small>Borrar medidas</small></button>
       <button id="btn-reiniciar" class="tecla">↺<small>Reiniciar</small></button>
     </div>
@@ -143,6 +145,6 @@
   </form>
 </dialog>
 
-<script type="module" src="js/ecografo.js?v=202612091212"></script>
+<script type="module" src="js/ecografo.js?v=202612091236"></script>
 </body>
 </html>

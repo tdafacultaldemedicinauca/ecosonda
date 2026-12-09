@@ -276,3 +276,14 @@ dialog::backdrop { background: rgba(0,0,0,.7); }
   .con-qr #qr-grande svg { margin: 0 auto; width: min(15rem, 60vw); }
   .con-texto ol { text-align: left; display: inline-grid; }
 }
+
+/* Doppler color */
+.perilla.de-color { display: none; }
+.consola.modo-color .perilla.de-color { display: block; border-color: rgba(255,90,60,.35); }
+.osd-color { color: #ff8a6a; font-weight: 600; }
+.capa-svg .caja-color { fill: none; stroke: #e8f2f6; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.capa-svg .caja-tirador { fill: rgba(232,242,246,.25); stroke: #e8f2f6; stroke-width: 1.2; }
+.ico-color { display: block; width: 1.4rem; height: 1.15rem; border-radius: 3px; background: linear-gradient(#ff3a1a 0 48%, #111 48% 52%, #1a5aff 52%); }
+.teclas { grid-template-columns: 1fr 1fr 1fr; }
+.tecla small { font-size: .6rem; }
+.tecla.color.on { background: #3a1410; border-color: #ff5a3c; box-shadow: 0 0 10px rgba(255,90,60,.5); color: #ffd9cf; }

@@ -1,9 +1,10 @@
-import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091212";
-import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091212";
-import { torsoSVG } from "./torso.js?v=202612091212";
-import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091212";
-import { presentacion } from "./presentacion.js?v=202612091212";
-import { ALINEADO } from "./alineado.js?v=202612091212";
+import { descargar, paqueteAlDia, borrar, codigoGuardado } from "./paquete.js?v=202612091236";
+import { crearSala, pantallaEncendida } from "./enlace.js?v=202612091236";
+import { torsoSVG } from "./torso.js?v=202612091236";
+import { crearMotor, sanear, DEF, LIM, W, H } from "./motor.js?v=202612091236";
+import { presentacion } from "./presentacion.js?v=202612091236";
+import { VASOS } from "./vasos.js?v=202612091236";
+import { ALINEADO } from "./alineado.js?v=202612091236";
 
 const $ = id => document.getElementById(id);
 const estado = { lec: 0, paso: 0, colocada: false, vista: "eco", alfa: 0.75, leyenda: false };
@@ -103,7 +104,7 @@ async function pintar() {
     const dib = p.imgs.dibujo ? await paq.url(p.imgs.dibujo) : "";
     const v = !eco ? "dibujo" : !dib ? "eco" : estado.vista;
     const clave = (p.imgs.eco || "") + "|" + (p.imgs.dibujo || "");
-    if (clave !== cargadas) { cargadas = clave; medir.lista = []; motor.ponerImagenes(eco, dib, ALINEADO[p.imgs.eco]); }
+    if (clave !== cargadas) { cargadas = clave; medir.lista = []; motor.ponerImagenes(eco, dib, ALINEADO[p.imgs.eco], VASOS[p.imgs.eco]); }
     motor.modoDibujo(v === "superponer" ? "trazos" : "original");
     const lado = v === "lado";
     $("marco-2").hidden = !lado;
@@ -114,7 +115,7 @@ async function pintar() {
     $("leyenda").hidden = !estado.leyenda || !(p.codigos || []).length;
     $("paso-ves").textContent = p.ves || "";
     $("paso-ves").hidden = !p.ves;
-    pintarSVG();
+    pintarSVG(); pintarOSD();
   } else {
     $("leyenda").hidden = true;
     $("paso-ves").hidden = true;
@@ -138,6 +139,14 @@ function pintarSVG() {
     s += `<line x1="${W - 4 - largo}" x2="${W - 4}" y1="${y}" y2="${y}" class="tic"/>`;
     if (cm % 5 === 0 || aj.prof <= 6) s += `<text x="${W - 22}" y="${Math.max(13, Math.min(H - 3, y + 4))}" class="tic-txt" text-anchor="end">${cm}</text>`;
   }
+  if (aj.color && hayColor()) {
+    const [cx, cy, cw, ch] = aj.caja;
+    s += `<rect x="${cx * W}" y="${cy * H}" width="${cw * W}" height="${ch * H}" class="caja-color"/>`;
+    s += `<rect x="${(cx + cw) * W - 16}" y="${(cy + ch) * H - 16}" width="16" height="16" class="caja-tirador"/>`;
+    s += `<defs><linearGradient id="barra-color" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23c"/><stop offset=".2" stop-color="#ff2a00"/><stop offset=".48" stop-color="#5a0000"/><stop offset=".52" stop-color="#00005a"/><stop offset=".8" stop-color="#0030ff"/><stop offset="1" stop-color="#3cf0ff"/></linearGradient></defs>`;
+    s += `<rect x="8" y="${H / 2 - 70}" width="10" height="140" fill="url(#barra-color)" rx="2"/>`;
+    s += `<text x="22" y="${H / 2 - 60}" class="tic-txt">+${aj.escala}</text><text x="22" y="${H / 2 + 70}" class="tic-txt">−${aj.escala}</text><text x="22" y="${H / 2 + 4}" class="tic-txt">cm/s</text>`;
+  }
   const yf = motor.yDe(aj.foco);
   s += `<path d="M ${W - 2} ${yf} l -11 -7 v 14 z" class="foco"/>`;
   const COL = ["#ffe14d", "#7dff8a", "#ff9ad5", "#8fd8ff", "#ffb35c", "#c9a8ff"];
@@ -156,6 +165,8 @@ function pintarSVG() {
   m.hidden = !m.innerHTML;
 }
 
+const hayColor = () => { const p = paq && pasoActual(); return !!(p && VASOS[p.imgs.eco] && estado.colocada); };
+
 function pintarOSD() {
   $("o-gan").textContent = Math.round(aj.gan);
   $("o-prof").textContent = String(aj.prof).replace(".", ",");
@@ -165,6 +176,10 @@ function pintarOSD() {
   $("congelado").hidden = !aj.cong;
   $("btn-congelar").classList.toggle("on", aj.cong);
   $("btn-medir").classList.toggle("on", medir.activo);
+  $("btn-color").classList.toggle("on", aj.color && hayColor());
+  $("btn-color").disabled = !hayColor();
+  $("o-color").textContent = aj.color && hayColor() ? `COLOR · ±${aj.escala} cm/s` : "";
+  $("consola").classList.toggle("modo-color", aj.color && hayColor());
 }
 
 // ---------- consola: perillas, TGC y teclas ----------
@@ -173,6 +188,8 @@ const PERILLAS = [
   { k: "prof", et: "Profundidad", paso: 1, fmt: v => v + " cm" },
   { k: "foco", et: "Foco", paso: 0.5, fmt: v => String(v).replace(".", ",") + " cm" },
   { k: "zoom", et: "Zoom", paso: 0.1, fmt: v => "×" + v.toFixed(1).replace(".", ",") },
+  { k: "cgan", et: "Gan. color", paso: 1, fmt: v => Math.round(v) + " %", color: true },
+  { k: "escala", et: "Escala", paso: 5, fmt: v => "±" + Math.round(v) + " cm/s", color: true },
 ];
 
 function cambiar(nuevo, { guardar = true } = {}) {
@@ -188,7 +205,7 @@ function cambiar(nuevo, { guardar = true } = {}) {
 
 function montarConsola() {
   $("perillas").innerHTML = PERILLAS.map(d => `
-    <div class="perilla" data-k="${d.k}">
+    <div class="perilla${d.color ? " de-color" : ""}" data-k="${d.k}">
       <div class="per-et">${d.et}</div>
       <div class="dial" tabindex="0" role="slider" aria-label="${d.et}">
         <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="dial-fondo"/><path class="dial-arco"/><circle cx="50" cy="50" r="29" class="dial-pomo"/><line x1="50" y1="50" x2="50" y2="26" class="dial-aguja"/></svg>
@@ -232,6 +249,7 @@ function montarConsola() {
   });
   $("tgc-cero").onclick = () => cambiar({ tgc: DEF().tgc });
   $("btn-congelar").onclick = () => cambiar({ cong: !aj.cong });
+  $("btn-color").onclick = () => cambiar({ color: !aj.color });
   $("btn-medir").onclick = () => { medir.activo = !medir.activo; pintarOSD(); pintarSVG(); };
   $("btn-borrar").onclick = () => { medir.lista = []; pintarSVG(); };
   $("medida").addEventListener("click", e => {
@@ -242,11 +260,27 @@ function montarConsola() {
   });
   $("btn-reiniciar").onclick = () => { medir.lista = []; cambiar({ ...DEF(), cong: aj.cong }); };
   // calibradores: tocar sobre la eco con «Medir» activo
+  const aLienzo = e => { const svg = $("capa-svg"), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+  let arrastre = null;
+  $("capa-svg").addEventListener("pointerdown", e => {
+    if (medir.activo || !aj.color || !hayColor()) return;
+    const q = aLienzo(e), [cx, cy, cw, ch] = aj.caja;
+    const X = q.x / W, Y = q.y / H;
+    const tirador = X > cx + cw - 30 / W && X < cx + cw + 10 / W && Y > cy + ch - 30 / H && Y < cy + ch + 10 / H;
+    const dentro = X > cx && X < cx + cw && Y > cy && Y < cy + ch;
+    if (!tirador && !dentro) return;
+    arrastre = { X, Y, caja: [...aj.caja], tirador };
+    $("capa-svg").setPointerCapture(e.pointerId);
+  });
+  $("capa-svg").addEventListener("pointermove", e => {
+    if (!arrastre) return;
+    const q = aLienzo(e), dX = q.x / W - arrastre.X, dY = q.y / H - arrastre.Y, [cx, cy, cw, ch] = arrastre.caja;
+    cambiar({ caja: arrastre.tirador ? [cx, cy, cw + dX, ch + dY] : [cx + dX, cy + dY, cw, ch] });
+  });
+  ["pointerup", "pointercancel"].forEach(ev => $("capa-svg").addEventListener(ev, () => { arrastre = null; }));
   $("capa-svg").addEventListener("pointerdown", e => {
     if (!medir.activo) return;
-    const svg = $("capa-svg"), pt = svg.createSVGPoint();
-    pt.x = e.clientX; pt.y = e.clientY;
-    const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const q = aLienzo(e);
     if (q.x < 0 || q.y < 0 || q.x > W || q.y > H) return;
     const ult = medir.lista[medir.lista.length - 1];
     if (ult && ult.length === 1) ult.push([q.x, q.y]);

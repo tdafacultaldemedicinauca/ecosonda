@@ -25,8 +25,19 @@ async function derivar(codigo, sal) {
     base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
 }
 
-/** Descarga contenido/hofer.ecs y lo descifra. Lanza Error("codigo") si el código no vale. */
-export async function descargar(codigo, url = "contenido/hofer.ecs") {
+// Una copia del paquete por cada código de clase válido (el mismo contenido, cifrado con otro código).
+const COPIAS = ["contenido/hofer.ecs", "contenido/hofer-2.ecs"];
+
+/** Prueba el código con cada copia del paquete. Lanza Error("codigo") si no vale con ninguna. */
+export async function descargar(codigo) {
+  for (const url of COPIAS) {
+    try { return await descargarDe(codigo, url); }
+    catch (e) { if (e.message !== "codigo") throw e; }
+  }
+  throw new Error("codigo");
+}
+
+async function descargarDe(codigo, url) {
   const r = await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error("No se pudo descargar el paquete (" + r.status + ")");
   const b = new Uint8Array(await r.arrayBuffer());
